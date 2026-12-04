@@ -28,4 +28,9 @@
 <ItemGroup>
   <EmbeddedResource Include="Resources\Fonts\Vazirmatn-Regular.ttf" />
 </ItemGroup>
+<ItemGroup>
+  <Content Update="wwwroot\scripts\analysis_association.r">
+    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+  </Content>
+</ItemGroup>
 </Project>
