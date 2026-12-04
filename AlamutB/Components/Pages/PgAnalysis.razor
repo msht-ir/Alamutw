@@ -15,43 +15,51 @@
 <div class="d-flex" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
     <h2 style="color:royalblue; font-style:italic">Analyses</h2>
     @if (_accountType.Trim() == "admin account")
-        {
-        <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:darkgoldenrod"> @_accountType</span></p>
-        }
+    {
+        <p style="font-size:large;font-style:italic;color:royalblue">
+            @appState.UserNickname <span style="font-style:normal;font-size:x-small;color:darkgoldenrod"> @_accountType</span>
+        </p>
+    }
     else if (_accountType.Trim() == "gold account")
-        {
-        <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:darkgoldenrod"> @_accountType</span></p>
-        }
+    {
+        <p style="font-size:large;font-style:italic;color:royalblue">
+            @appState.UserNickname <span style="font-style:normal;font-size:x-small;color:darkgoldenrod"> @_accountType</span>
+        </p>
+    }
     else if (_accountType.Trim() == "silver account")
-        {
-        <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:gray"> @_accountType</span></p>
-        }
+    {
+        <p style="font-size:large;font-style:italic;color:royalblue">
+            @appState.UserNickname <span style="font-style:normal;font-size:x-small;color:gray"> @_accountType</span>
+        </p>
+    }
     else if (_accountType.Trim() == "demo account")
-        {
-        <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:green"> @_accountType</span></p>
-        }
-    </div>
-<hr style="color:red" />
+    {
+        <p style="font-size:large;font-style:italic;color:royalblue">
+            @appState.UserNickname <span style="font-style:normal;font-size:x-small;color:green"> @_accountType</span>
+        </p>
+    }
+</div>
+<hr style="color:red"/>
 @if (!_hasFetched)
-    {
-    <_ScanSheets />
-    }
+{
+    <_ScanSheets/>
+}
 else if (appState.Cmd == "cmdCreateNote")
-    {
-    <Modal_CreateNote />
-    }
+{
+    <Modal_CreateNote/>
+}
 else
-    {
-        <EditForm Model="user">
-            <MudStack Row
+{
+    <EditForm Model="user">
+        <MudStack Row
                   Justify="Justify.SpaceBetween"
                   AlignItems="AlignItems.Start"
                   Style="width:980px;"
                   Breakpoint="Breakpoint.SmAndDown">
             @* Pannel Left - MENU*@
-                <MudStack>
+            <MudStack>
                 <MudText Style="color:indianred;">Analyses</MudText>
-                    <MudToggleGroup T="String"
+                <MudToggleGroup T="String"
                                 SelectionMode="SelectionMode.SingleSelection"
                                 @bind-Value="_analysis"
                                 @bind-Value:after="() => BtnAnalysisSelected(_analysis)"
@@ -59,132 +67,132 @@ else
                                 CheckMark FixedContent Vertical>
                     <MudToggleItem Value=@("fvalue")
                                    SelectedIcon="@Icons.Material.Outlined.Functions"
-                                   Text="F-Value" />
+                                   Text="F-Value"/>
                     <MudToggleItem Value=@("diversity")
                                    SelectedIcon="@Icons.Material.Outlined.InsertChart"
-                                   Text="Diversity" />
+                                   Text="Diversity"/>
                     <MudToggleItem Value=@("floran")
                                    SelectedIcon="@Icons.Material.Outlined.Grass"
-                                   Text="FlorAn" />
+                                   Text="FlorAn"/>
                     <MudToggleItem Value=@("multivarfloran")
                                    SelectedIcon="@Icons.Material.Outlined.Window"
-                                   Text="MultivarFlorAn" />
+                                   Text="MultivarFlorAn"/>
                     <MudToggleItem Value=@("comparesets")
                                    SelectedIcon="@Icons.Material.Outlined.JoinLeft"
-                                   Text="Compare Sets" />
+                                   Text="Compare Sets"/>
                     <MudToggleItem Value=@("association")
                                    SelectedIcon="@Icons.Material.Filled.InsertLink"
-                                   Text="Association" />
+                                   Text="Association"/>
                     <MudToggleItem Value=@("cooccurrence")
                                    SelectedIcon="@Icons.Material.Outlined.Dashboard"
-                                   Text="Cooccurrence" />
+                                   Text="Cooccurrence"/>
                     <MudToggleItem Value=@("climagraph")
                                    SelectedIcon="@Icons.Material.Outlined.Cloud"
-                                   Text="ClimaGraph" />
+                                   Text="ClimaGraph"/>
                     <MudToggleItem Value=@("multivarcliman")
                                    SelectedIcon="@Icons.Material.Outlined.Window"
-                                   Text="MultivarClimAn" />
+                                   Text="MultivarClimAn"/>
                     <MudToggleItem Value=@("help")
                                    SelectedIcon="@Icons.Material.Filled.LiveHelp"
-                                   Text="Guide" />
+                                   Text="Guide"/>
                     <MudToggleItem Value=@("back")
                                    Text="Back to Menu"
-                                   Style="color:indianred" />
-                    </MudToggleGroup>
-                </MudStack>
+                                   Style="color:indianred"/>
+                </MudToggleGroup>
+            </MudStack>
             @* Pannel Right *@
-                <MudStack Style="width:740px;margin-top:30px">
+            <MudStack Style="width:740px;margin-top:30px">
                 @if (_cmd == "")
-                    {
-                        <div class="d-flex justify-content-center">
-                        <img src="/img/gifUserLogin.gif" width="52" />
-                        </div>
-                    }
+                {
+                    <div class="d-flex justify-content-center">
+                        <img src="/img/gifUserLogin.gif" width="52"/>
+                    </div>
+                }
                 else if (_cmd == "help")
-                    {
-                    <CompInfoTech />
-                    }
+                {
+                    <CompInfoTech/>
+                }
                 else if ((_cmd == "fvalue") || (_cmd == "diversity") || (_cmd == "floran") || (_cmd == "multivarfloran") || (_cmd == "comparesets") || (_cmd == "association"))
-                    {
-                    <CompAnalysisSets AnalysisType="@_cmd" OnSelectedSetsReceived="GotSelectedSetsFromComponent" />
-                    }
+                {
+                    <CompAnalysisSets AnalysisType="@_cmd" OnSelectedSetsReceived="GotSelectedSetsFromComponent"/>
+                }
                 else if (_cmd == "selectspecies4association")
-                    {
-                    <CompAnalysisSelectSpeciesFromList AnalysisType="@_cmd" lstSpecies="lstSpeciesFlorAn" OnSelectedSpeciesReceived="GotSelectedSpeciesFromComponent" />
-                    }
+                {
+                    <CompAnalysisSelectSpeciesFromList AnalysisType="@_cmd" lstSpecies="lstSpeciesFlorAn" OnSelectedSpeciesReceived="GotSelectedSpeciesFromComponent"/>
+                }
                 else if (_cmd == "cooccurrence")
-                    {
+                {
                     @* component for cooccurrence *@
-                    }
+                }
                 else if ((_cmd == "climagraph") || (_cmd == "multivarcliman"))
-                    {
+                {
                     @* component for climagraph *@
-                    }
+                }
                 else if (_cmd == "ShowFloristicValueStatsResults")
-                    {
-                    <CompAnalysisFVResults lstSelectedDatasets="lstSelectedDatasets" FVStats="FVStats" OnAnalysisFVResultsClosed="BtnCloseAnalysisFVResults" />
-                    }
+                {
+                    <CompAnalysisFVResults lstSelectedDatasets="lstSelectedDatasets" FVStats="FVStats" OnAnalysisFVResultsClosed="BtnCloseAnalysisFVResults"/>
+                }
                 else if (_cmd == "ShowCalcDiversityResults")
-                    {
-                    <CompAnalysisDiversityResults lstSelectedDatasets="lstSelectedDatasets" lstDiversities="lstDiversities" OnAnalysisDiversityResultsClosed="BtnCloseAnalysisDiversityResults" />
-                    }
+                {
+                    <CompAnalysisDiversityResults lstSelectedDatasets="lstSelectedDatasets" lstDiversities="lstDiversities" OnAnalysisDiversityResultsClosed="BtnCloseAnalysisDiversityResults"/>
+                }
                 else if (_cmd == "ShowFlorAnResults")
-                    {
-                    <CompAnalysisFlorAnResults lstSelectedDatasets="lstSelectedDatasets" lstSpeciesFlorAn="lstSpeciesFlorAn" OnAnalysisFlorAnResultsClosed="BtnCloseAnalysisFlorAnResults" />
-                    }
+                {
+                    <CompAnalysisFlorAnResults lstSelectedDatasets="lstSelectedDatasets" lstSpeciesFlorAn="lstSpeciesFlorAn" OnAnalysisFlorAnResultsClosed="BtnCloseAnalysisFlorAnResults"/>
+                }
                 else if (_cmd == "ShowMultivarFlorAnResults")
-                    {
-                    <CompAnalysisMultivarFlorAnResults lstSelectedDatasets="lstSelectedDatasets" lstOccurrenceData="lstOccurrenceData" OnAnalysisFlorAnResultsClosed="BtnCloseAnalysisMultivarFlorAnResults" />
-                    }
+                {
+                    <CompAnalysisMultivarFlorAnResults lstSelectedDatasets="lstSelectedDatasets" lstOccurrenceData="lstOccurrenceData" OnAnalysisFlorAnResultsClosed="BtnCloseAnalysisMultivarFlorAnResults"/>
+                }
                 else if (_cmd == "ShowCompareSetsResults")
-                    {
-                    <CompAnalysisCompareSetsResults lstNetSpeciesListA="lstNetSpeciesListA" lstNetSpeciesListB="lstNetSpeciesListB" lstNetSpeciesListC="lstNetSpeciesListC" OnAnalysisCompareSetsResultsClosed="BtnCloseAnalysisCompareSetsResults" />
-                    }
+                {
+                    <CompAnalysisCompareSetsResults lstNetSpeciesListA="lstNetSpeciesListA" lstNetSpeciesListB="lstNetSpeciesListB" lstNetSpeciesListC="lstNetSpeciesListC" OnAnalysisCompareSetsResultsClosed="BtnCloseAnalysisCompareSetsResults"/>
+                }
                 else if (_cmd == "ShowAssociationResults")
-                    {
-                    <CompAnalysisAssociationResults lstOccurrenceData="lstOccurrenceData" lstSelectedDatasets="lstSelectedDatasets" lstNetSpeciesListA="lstNetSpeciesListA" lstAssociationResults="lstAssociationResults" OnAnalysisAssociationResultsClosed="BtnCloseAnalysisAssociationResults" />
-                    }
+                {
+                    <CompAnalysisAssociationResults lstOccurrenceData="lstOccurrenceData" lstSelectedDatasets="lstSelectedDatasets" lstNetSpeciesListA="lstNetSpeciesListA" lstAssociationResults="lstAssociationResults" OnAnalysisAssociationResultsClosed="BtnCloseAnalysisAssociationResults"/>
+                }
                 else if (_cmd == "waitforoperationtocomplete")
-                    {
-                    <_Loading />
-                    }
+                {
+                    <_Loading/>
+                }
                 else if (_cmd.StartsWith("calculating association of"))
-                    {
+                {
                     @* Show ProgressBar During calculation of association*@
-                        <MudCard Class="mx-0 mt-5" Style="width:740px;margin-top:30px">
-                            <MudCardContent Style="background-color:rgba(240,240,240);">
-                                <div class="d-flex justify-content-center">
-                                    <MudProgressCircular Style="height: 80px; width: 80px"
+                    <MudCard Class="mx-0 mt-5" Style="width:740px;margin-top:30px">
+                        <MudCardContent Style="background-color:rgba(240,240,240);">
+                            <div class="d-flex justify-content-center">
+                                <MudProgressCircular Style="height: 80px; width: 80px"
                                                      Color="Color.Primary"
                                                      Value="@progressPercent">
-                                        <ChildContent>
-                                            <MudStack Spacing="0" AlignItems="AlignItems.Center" Justify="Justify.Center">
+                                    <ChildContent>
+                                        <MudStack Spacing="0" AlignItems="AlignItems.Center" Justify="Justify.Center">
                                             <MudText Typo="Typo.subtitle2">alamut</MudText>
                                             <MudText Typo="Typo.subtitle2">@progressPercent %</MudText>
-                                            </MudStack>
-                                        </ChildContent>
-                                    </MudProgressCircular>
-                                </div>
-                            <br />
-                                <div class="d-flex justify-content-center">
+                                        </MudStack>
+                                    </ChildContent>
+                                </MudProgressCircular>
+                            </div>
+                            <br/>
+                            <div class="d-flex justify-content-center">
                                 <h6 style="color:indianred">@_cmd</h6>
-                                </div>
-                            <br />
-                            <br />
-                            </MudCardContent>
-                        </MudCard>
-                    }
-                </MudStack>
+                            </div>
+                            <br/>
+                            <br/>
+                        </MudCardContent>
+                    </MudCard>
+                }
             </MudStack>
-        </EditForm>
-    <br />
-    <hr />
-        <div class="gap-4" style="display: flex;  justify-content: center; align-items: center;">
-            <button class="btn btn-link pulse-hover" @onclick="ScrollToTop">
-            <img src="/img/icoGotoTop2.png" width="32" />
-            </button>
-        </div>
-    }
+        </MudStack>
+    </EditForm>
+    <br/>
+    <hr/>
+    <div class="gap-4" style="display: flex;  justify-content: center; align-items: center;">
+        <button class="btn btn-link pulse-hover" @onclick="ScrollToTop">
+            <img src="/img/icoGotoTop2.png" width="32"/>
+        </button>
+    </div>
+}
 
 @code {
     private string _analysis = "";
@@ -197,11 +205,15 @@ else
     public List<Diversity> lstDiversities = new List<Diversity>();
     public FV FVStats = new FV();
     public List<Species> lstSpeciesFlorAn = new List<Species>();
+
     public List<Occurrence> lstOccurrenceData = new List<Occurrence>();
+
     //comparesets
     public List<wfoSpeciesId> lstNetSpeciesListA = new List<wfoSpeciesId>();
     public List<wfoSpeciesId> lstNetSpeciesListB = new List<wfoSpeciesId>();
+
     public List<wfoSpeciesId> lstNetSpeciesListC = new List<wfoSpeciesId>();
+
     //association
     public List<AssociationResult> lstAssociationResults = new List<AssociationResult>();
     Set set = new Set();
@@ -214,257 +226,289 @@ else
     public int progressPercent = 0;
 
     //LifeCycleEvents
-    protected override async Task OnInitializedAsync ()
-        {
+    protected override async Task OnInitializedAsync()
+    {
         appState.OnChange += TriggerRender;
         if (Convert.ToInt32(appState.UserLoginStatus) != 1)
-            {
+        {
             Navman.NavigateTo("/Login");
-            }
+        }
+
         appState.SetCmd("");
         user.UserId = Convert.ToInt32(appState.UserId);
         user.Username = appState.Username;
         user.UserTags = Convert.ToInt32(appState.UserTags);
         if (user.UserTags > 256)
-            {
+        {
             _accountType = " admin account";
-            }
+        }
         else if (user.UserTags > 128)
-            {
+        {
             _accountType = " gold account";
-            }
+        }
         else if (user.UserTags > 64)
-            {
+        {
             _accountType = " silver account";
             Navman.NavigateTo("/Switchboard");
-            }
+        }
         else
-            {
+        {
             _accountType = " demo account";
             Navman.NavigateTo("/Switchboard");
-            }
-        _hasFetched = true;
-        }
-    private void TriggerRender ()
-        {
-        InvokeAsync(StateHasChanged);
-        }
-    public void Dispose ()
-        {
-        appState.OnChange -= TriggerRender;
-        }
-    //btns
-    public void BtnAnalysisSelected (string _analysisName)
-        {
-        if (_analysisName == "back")
-            {
-            BtnBack();
-            }
-        else
-            {
-            _cmd = _analysisName;
-            StateHasChanged();
-            }
         }
 
-    //rollbacks
-    public async Task GotSelectedSetsFromComponent (List<Set> lstSelectedSets)
+        _hasFetched = true;
+    }
+
+    private void TriggerRender()
+    {
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        appState.OnChange -= TriggerRender;
+    }
+
+    //btns
+    public void BtnAnalysisSelected(string _analysisName)
+    {
+        if (_analysisName == "back")
         {
+            BtnBack();
+        }
+        else
+        {
+            _cmd = _analysisName;
+            StateHasChanged();
+        }
+    }
+
+    //rollbacks
+    public async Task GotSelectedSetsFromComponent(List<Set> lstSelectedSets)
+    {
         switch (_cmd)
-            {
+        {
             case "diversity":
+            {
+                _hasFetched = false;
+                lstDiversities.Clear();
+                //pass set and subset to feService:
+                lstDiversities = await feService.Calc_Diversity(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                //get list of Datasets (from distinct DatasetA, DatasetB)
+                lstSelectedDatasets = lstDiversities
+                    .Select(x => new Dataset
                     {
-                    _hasFetched = false;
-                    lstDiversities.Clear();
-                    //pass set and subset to feService:
-                    lstDiversities = await feService.Calc_Diversity(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                    //get list of Datasets (from distinct DatasetA, DatasetB)
-                    lstSelectedDatasets = lstDiversities
-                        .Select(x => new Dataset
-                            {
-                            DatasetId = x.DatasetIdA,
-                            DatasetName = x.DatasetNameA,
-                            //set as default
-                            UserId = 0,
-                            DatasetType = 0,
-                            DatasetAbbr = "",
-                            DatasetRef = "",
-                            RefYear = 0,
-                            RefLang = "",
-                            DatasetManager = "",
-                            AreaHa = 0,
-                            ProvinceId = 0,
-                            Coords = "",
-                            AltMax = 0,
-                            AltMin = 0,
-                            AltAver = 0,
-                            TempMax = 0,
-                            TempMin = 0,
-                            TempAver = 0,
-                            Precipitation = 0,
-                            DatasetTags = 0,
-                            IsSelected = false
-                            })
-                        .Union(lstDiversities.Select(x => new Dataset
-                            {
-                            DatasetId = x.DatasetIdB,
-                            DatasetName = x.DatasetNameB,
-                            //set as default
-                            UserId = 0,
-                            DatasetType = 0,
-                            DatasetAbbr = "",
-                            DatasetRef = "",
-                            RefYear = 0,
-                            RefLang = "",
-                            DatasetManager = "",
-                            AreaHa = 0,
-                            ProvinceId = 0,
-                            Coords = "",
-                            AltMax = 0,
-                            AltMin = 0,
-                            AltAver = 0,
-                            TempMax = 0,
-                            TempMin = 0,
-                            TempAver = 0,
-                            Precipitation = 0,
-                            DatasetTags = 0,
-                            IsSelected = false
-                            }))
-                        .DistinctBy(x => x.DatasetId) //distinct
-                        .ToList();
-                    _hasFetched = true;
-                    _cmd = "ShowCalcDiversityResults";
-                    break;
-                    }
+                        DatasetId = x.DatasetIdA,
+                        DatasetName = x.DatasetNameA,
+                        //set as default
+                        UserId = 0,
+                        DatasetType = 0,
+                        DatasetAbbr = "",
+                        DatasetRef = "",
+                        RefYear = 0,
+                        RefLang = "",
+                        DatasetManager = "",
+                        AreaHa = 0,
+                        ProvinceId = 0,
+                        Coords = "",
+                        AltMax = 0,
+                        AltMin = 0,
+                        AltAver = 0,
+                        TempMax = 0,
+                        TempMin = 0,
+                        TempAver = 0,
+                        Precipitation = 0,
+                        DatasetTags = 0,
+                        IsSelected = false
+                    })
+                    .Union(lstDiversities.Select(x => new Dataset
+                    {
+                        DatasetId = x.DatasetIdB,
+                        DatasetName = x.DatasetNameB,
+                        //set as default
+                        UserId = 0,
+                        DatasetType = 0,
+                        DatasetAbbr = "",
+                        DatasetRef = "",
+                        RefYear = 0,
+                        RefLang = "",
+                        DatasetManager = "",
+                        AreaHa = 0,
+                        ProvinceId = 0,
+                        Coords = "",
+                        AltMax = 0,
+                        AltMin = 0,
+                        AltAver = 0,
+                        TempMax = 0,
+                        TempMin = 0,
+                        TempAver = 0,
+                        Precipitation = 0,
+                        DatasetTags = 0,
+                        IsSelected = false
+                    }))
+                    .DistinctBy(x => x.DatasetId) //distinct
+                    .ToList();
+                _hasFetched = true;
+                _cmd = "ShowCalcDiversityResults";
+                break;
+            }
             case "fvalue":
-                    {
-                    _hasFetched = false;
-                    lstSelectedDatasets = await feService.Read_DatasetsBySubsetIndex(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                    FVStats = await feService.Get_FloristicValueStats(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                    appState.SetSetName(lstSelectedSets [0].SetName);
-                    _hasFetched = true;
-                    _cmd = "ShowFloristicValueStatsResults";
-                    break;
-                    }
+            {
+                _hasFetched = false;
+                lstSelectedDatasets = await feService.Read_DatasetsBySubsetIndex(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                FVStats = await feService.Get_FloristicValueStats(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                appState.SetSetName(lstSelectedSets[0].SetName);
+                _hasFetched = true;
+                _cmd = "ShowFloristicValueStatsResults";
+                break;
+            }
             case "floran":
-                    {
-                    _hasFetched = false;
-                    lstSelectedDatasets = await feService.Read_DatasetsBySubsetIndex(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                    lstSpeciesFlorAn = await feService.Get_FlorAnData(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                    appState.SetSetName(lstSelectedSets [0].SetName);
-                    _hasFetched = true;
-                    _cmd = "ShowFlorAnResults";
-                    break;
-                    }
+            {
+                _hasFetched = false;
+                lstSelectedDatasets = await feService.Read_DatasetsBySubsetIndex(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                lstSpeciesFlorAn = await feService.Get_FlorAnData(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                appState.SetSetName(lstSelectedSets[0].SetName);
+                _hasFetched = true;
+                _cmd = "ShowFlorAnResults";
+                break;
+            }
             case "comparesets":
+            {
+                //guard against: not 3 sets being selected
+                if (lstSelectedSets.Count() < 3)
+                {
+                    Snackbar.Add($"three (3) sets must be selcted", Severity.Warning, opt =>
                     {
-                    //guard against: not 3 sets being selected
-                    if (lstSelectedSets.Count() < 3)
-                        {
-                        Snackbar.Add($"three (3) sets must be selcted", Severity.Warning, opt => { opt.VisibleStateDuration = 1000; opt.ShowTransitionDuration = 300; opt.HideTransitionDuration = 300; });
-                        }
-                    else
-                        {
-                        _hasFetched = false;
-                        lstNetSpeciesListA = await feService.Get_SetxNetSpeciesList(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                        lstNetSpeciesListB = await feService.Get_SetxNetSpeciesList(lstSelectedSets [1].SetId, lstSelectedSets [1].SelectedSubset);
-                        lstNetSpeciesListC = await feService.Get_SetxNetSpeciesList(lstSelectedSets [2].SetId, lstSelectedSets [2].SelectedSubset);
-                        //keep sets names
-                        appState.SetSetName(lstSelectedSets [0].SetName + " | " + lstSelectedSets [1].SetName + " | " + lstSelectedSets [2].SetName);
-                        _hasFetched = true;
-                        _cmd = "ShowCompareSetsResults";
-                        }
-                    break;
-                    }
+                        opt.VisibleStateDuration = 1000;
+                        opt.ShowTransitionDuration = 300;
+                        opt.HideTransitionDuration = 300;
+                    });
+                }
+                else
+                {
+                    _hasFetched = false;
+                    lstNetSpeciesListA = await feService.Get_SetxNetSpeciesList(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                    lstNetSpeciesListB = await feService.Get_SetxNetSpeciesList(lstSelectedSets[1].SetId, lstSelectedSets[1].SelectedSubset);
+                    lstNetSpeciesListC = await feService.Get_SetxNetSpeciesList(lstSelectedSets[2].SetId, lstSelectedSets[2].SelectedSubset);
+                    //keep sets names
+                    appState.SetSetName(lstSelectedSets[0].SetName + " | " + lstSelectedSets[1].SetName + " | " + lstSelectedSets[2].SetName);
+                    _hasFetched = true;
+                    _cmd = "ShowCompareSetsResults";
+                }
+
+                break;
+            }
             case "association":
-                    {
-                    if (lstSelectedSets == null || lstSelectedSets.Count == 0)
-                        {
-                        Snackbar.Add("Please select a set first", Severity.Warning);
-                        break;
-                        }
-                    else if (appState.Cmd == "ExportOccurrenceDataAsCSV")
-                        {
-                        _cmd = "waitforoperationtocomplete";
-                        StateHasChanged();
-                        lstNetSpeciesListA = await feService.Get_SetxNetSpeciesList(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                        lstNetSpeciesListA = lstNetSpeciesListA.DistinctBy(x => x.AcceptedId, StringComparer.OrdinalIgnoreCase).ToList();
-                        lstOccurrenceData = await feService.Get_OccurrenceData(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                        _cmd = "association";
-                        var acceptedIds = new HashSet<string>(lstNetSpeciesListA.Select(s => s.AcceptedId));
-                        lstOccurrenceData = lstOccurrenceData.Where(o => acceptedIds.Contains(o.AcceptedId)).ToList();
-                        await DownloadMatrixAsCSV();
-                        string _strScript = await BuildRScript_Association();
-                        await JS.InvokeVoidAsync("downloadTextFile", "Alamut_Association_RScript.R", "text/plain;charset=utf-8", _strScript);
-                        return;
-                        }
-                    else
-                        {
-                        _cmd = "waitforoperationtocomplete"; //WAIT
-                        StateHasChanged();
-                        this.lstSelectedSets = lstSelectedSets;
-                        lstNetSpeciesListA = await feService.Get_SetxNetSpeciesList(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                        lstNetSpeciesListA = lstNetSpeciesListA.DistinctBy(x => x.AcceptedId, StringComparer.OrdinalIgnoreCase).ToList();
-                        List<string> lstSpx = lstNetSpeciesListA.Select(x => x.AcceptedId).ToList();
-                        lstSpeciesFlorAn = await feService.Read_SpeciesByListOfIds(lstSpx); //notice: lstSpeciesFlorAn is List<Species>
-                        lstSpeciesFlorAn = lstSpeciesFlorAn.OrderBy(x => x.SciName).ToList();
-                        Console.WriteLine(@$"
+            {
+                if (lstSelectedSets == null || lstSelectedSets.Count == 0)
+                {
+                    Snackbar.Add("Please select a set first", Severity.Warning);
+                    break;
+                }
+                else if (appState.Cmd == "ExportOccurrenceDataAsCSV")
+                {
+                    _cmd = "waitforoperationtocomplete";
+                    StateHasChanged();
+                    lstNetSpeciesListA = await feService.Get_SetxNetSpeciesList(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                    lstNetSpeciesListA = lstNetSpeciesListA.DistinctBy(x => x.AcceptedId, StringComparer.OrdinalIgnoreCase).ToList();
+                    lstOccurrenceData = await feService.Get_OccurrenceData(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                    _cmd = "association";
+                    var acceptedIds = new HashSet<string>(lstNetSpeciesListA.Select(s => s.AcceptedId));
+                    lstOccurrenceData = lstOccurrenceData.Where(o => acceptedIds.Contains(o.AcceptedId)).ToList();
+                    await DownloadMatrixAsCSV();
+                    string _strScript = await BuildRScript_Association();
+                    await JS.InvokeVoidAsync("downloadTextFile", "Alamut_Association_RScript.R", "text/plain;charset=utf-8", _strScript);
+                    return;
+                }
+                else
+                {
+                    _cmd = "waitforoperationtocomplete"; //WAIT
+                    StateHasChanged();
+                    this.lstSelectedSets = lstSelectedSets;
+                    lstNetSpeciesListA = await feService.Get_SetxNetSpeciesList(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                    lstNetSpeciesListA = lstNetSpeciesListA.DistinctBy(x => x.AcceptedId, StringComparer.OrdinalIgnoreCase).ToList();
+                    List<string> lstSpx = lstNetSpeciesListA.Select(x => x.AcceptedId).ToList();
+                    lstSpeciesFlorAn = await feService.Read_SpeciesByListOfIds(lstSpx); //notice: lstSpeciesFlorAn is List<Species>
+                    lstSpeciesFlorAn = lstSpeciesFlorAn.OrderBy(x => x.SciName).ToList();
+                    Console.WriteLine(@$"
                                         ------ 
                                         >>> GotSelectedSetsFromComponent [branch association] >>>
                                         lstNetSpeciesListA = {lstNetSpeciesListA.Count()}
                                         lstSpeciesFlorAn   = {lstSpeciesFlorAn.Count()}
                                         ------
                                         ");
-                        _cmd = "selectspecies4association";
-                        StateHasChanged();
-                        break;
-                        }
-                    }
+                    _cmd = "selectspecies4association";
+                    StateHasChanged();
+                    break;
+                }
+            }
             case "multivarfloran":
-                    {
-                    _hasFetched = false;
-                    lstSelectedDatasets = await feService.Read_DatasetsBySubsetIndex(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                    lstOccurrenceData = await feService.Get_OccurrenceData(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                    appState.SetSetName(lstSelectedSets [0].SetName);
-                    _hasFetched = true;
-                    _cmd = "ShowMultivarFlorAnResults";
-                    break;
-                    }
+            {
+                _hasFetched = false;
+                lstSelectedDatasets = await feService.Read_DatasetsBySubsetIndex(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                lstOccurrenceData = await feService.Get_OccurrenceData(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                appState.SetSetName(lstSelectedSets[0].SetName);
+                _hasFetched = true;
+                _cmd = "ShowMultivarFlorAnResults";
+                break;
+            }
             case "cooccurrence":
-                    {
-                    Snackbar.Add($"selcted Sets received for cooccurrence!", Severity.Info, opt => { opt.VisibleStateDuration = 1000; opt.ShowTransitionDuration = 300; opt.HideTransitionDuration = 300; });
-                    break;
-                    }
+            {
+                Snackbar.Add($"selcted Sets received for cooccurrence!", Severity.Info, opt =>
+                {
+                    opt.VisibleStateDuration = 1000;
+                    opt.ShowTransitionDuration = 300;
+                    opt.HideTransitionDuration = 300;
+                });
+                break;
+            }
             case "climagraph":
-                    {
-                    Snackbar.Add($"selcted Sets received for climagraph!", Severity.Info, opt => { opt.VisibleStateDuration = 1000; opt.ShowTransitionDuration = 300; opt.HideTransitionDuration = 300; });
-                    break;
-                    }
+            {
+                Snackbar.Add($"selcted Sets received for climagraph!", Severity.Info, opt =>
+                {
+                    opt.VisibleStateDuration = 1000;
+                    opt.ShowTransitionDuration = 300;
+                    opt.HideTransitionDuration = 300;
+                });
+                break;
+            }
             case "multivarcliman":
-                    {
-                    Snackbar.Add($"selcted Sets received for multivarcliman!", Severity.Info, opt => { opt.VisibleStateDuration = 1000; opt.ShowTransitionDuration = 300; opt.HideTransitionDuration = 300; });
-                    break;
-                    }
+            {
+                Snackbar.Add($"selcted Sets received for multivarcliman!", Severity.Info, opt =>
+                {
+                    opt.VisibleStateDuration = 1000;
+                    opt.ShowTransitionDuration = 300;
+                    opt.HideTransitionDuration = 300;
+                });
+                break;
+            }
             default:
-                    {
-                    Snackbar.Add($"selcted Sets received for ??!", Severity.Info, opt => { opt.VisibleStateDuration = 1000; opt.ShowTransitionDuration = 300; opt.HideTransitionDuration = 300; });
-                    break;
-                    }
+            {
+                Snackbar.Add($"selcted Sets received for ??!", Severity.Info, opt =>
+                {
+                    opt.VisibleStateDuration = 1000;
+                    opt.ShowTransitionDuration = 300;
+                    opt.HideTransitionDuration = 300;
+                });
+                break;
             }
         }
-    public async Task GotSelectedSpeciesFromComponent (List<Species> lstSelectedSpeciess)
-        {
+    }
+
+    public async Task GotSelectedSpeciesFromComponent(List<Species> lstSelectedSpeciess)
+    {
         switch (_cmd)
-            {
+        {
             case "selectspecies4association":
-                    {
-                    _cmd = "waitforoperationtocomplete";
-                    StateHasChanged();
-                    lstOccurrenceData = await feService.Get_OccurrenceData(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                    lstSelectedDatasets = await feService.Read_DatasetsBySubsetIndex(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                    lstNetSpeciesListA = await feService.Get_SetxNetSpeciesList(lstSelectedSets [0].SetId, lstSelectedSets [0].SelectedSubset);
-                    lstNetSpeciesListA = lstNetSpeciesListA.DistinctBy(x => x.AcceptedId, StringComparer.OrdinalIgnoreCase).ToList();
-                    Console.WriteLine(@$"
+            {
+                _cmd = "waitforoperationtocomplete";
+                StateHasChanged();
+                lstOccurrenceData = await feService.Get_OccurrenceData(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                lstSelectedDatasets = await feService.Read_DatasetsBySubsetIndex(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                lstNetSpeciesListA = await feService.Get_SetxNetSpeciesList(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
+                lstNetSpeciesListA = lstNetSpeciesListA.DistinctBy(x => x.AcceptedId, StringComparer.OrdinalIgnoreCase).ToList();
+                Console.WriteLine(@$"
                                 GotSelectedSpeciesFromComponent [branch selectspecies4association]
                                 -------------------------- >>>>>>> 
                                 lstOccurrenceData   = {lstOccurrenceData.Count()}
@@ -473,143 +517,149 @@ else
                                 lstSelectedSpeciess = {lstSelectedSpeciess.Count()}
                                 -------------------------- >>>>>>> 
                                 ");
-                    //calc Results
-                    try
+                //calc Results
+                try
+                {
+                    string SpeciesAId = "";
+                    string SpeciesBId = "";
+                    string result = "";
+                    lstAssociationResults.Clear();
+                    int cnt = 0;
+                    int cntR = 0;
+                    int _recs = lstSelectedSpeciess.Count() * lstNetSpeciesListA.Count(); //temp use!
+                    var speciesByDataset = lstOccurrenceData
+                        .GroupBy(o => o.DatasetId)
+                        .ToDictionary(
+                            g => g.Key,
+                            g => g.Select(o => o.AcceptedId ?? "")
+                                .ToHashSet(StringComparer.OrdinalIgnoreCase));
+                    for (int i = 0; i < lstSelectedSpeciess.Count; i++)
+                    {
+                        for (int j = 0; j < lstNetSpeciesListA.Count; j++)
                         {
-                        string SpeciesAId = "";
-                        string SpeciesBId = "";
-                        string result = "";
-                        lstAssociationResults.Clear();
-                        int cnt = 0;
-                        int cntR = 0;
-                        int _recs = lstSelectedSpeciess.Count() * lstNetSpeciesListA.Count(); //temp use!
-                        var speciesByDataset = lstOccurrenceData
-                            .GroupBy(o => o.DatasetId)
-                            .ToDictionary(
-                                g => g.Key,
-                                g => g.Select(o => o.AcceptedId ?? "")
-                                      .ToHashSet(StringComparer.OrdinalIgnoreCase));
-                        for (int i = 0; i < lstSelectedSpeciess.Count; i++)
+                            SpeciesAId = lstSelectedSpeciess[i].AcceptedId;
+                            SpeciesBId = lstNetSpeciesListA[j].AcceptedId;
+                            if (SpeciesAId == SpeciesBId)
+                                continue;
+                            int hasSp1 = 0;
+                            int hasSp2 = 0;
+                            int A = 0;
+                            int B = 0;
+                            int C = 0;
+                            int D = 0;
+                            int N = 0;
+                            double Ae = 0;
+                            double Be = 0;
+                            double Ce = 0;
+                            double De = 0;
+                            double chi2 = 0;
+                            foreach (Dataset ds in lstSelectedDatasets)
                             {
-                            for (int j = 0; j < lstNetSpeciesListA.Count; j++)
+                                hasSp1 = speciesByDataset.TryGetValue(ds.DatasetId, out var set) && set.Contains(SpeciesAId ?? "") ? 1 : 0;
+                                hasSp2 = speciesByDataset.TryGetValue(ds.DatasetId, out set) && set.Contains(SpeciesBId ?? "") ? 1 : 0;
+                                if ((hasSp1 == 1) && (hasSp2 == 1))
                                 {
-                                SpeciesAId = lstSelectedSpeciess [i].AcceptedId;
-                                SpeciesBId = lstNetSpeciesListA [j].AcceptedId;
-                                if (SpeciesAId == SpeciesBId)
-                                    continue;
-                                int hasSp1 = 0;
-                                int hasSp2 = 0;
-                                int A = 0;
-                                int B = 0;
-                                int C = 0;
-                                int D = 0;
-                                int N = 0;
-                                double Ae = 0;
-                                double Be = 0;
-                                double Ce = 0;
-                                double De = 0;
-                                double chi2 = 0;
-                                foreach (Dataset ds in lstSelectedDatasets)
-                                    {
-                                    hasSp1 = speciesByDataset.TryGetValue(ds.DatasetId, out var set) && set.Contains(SpeciesAId ?? "") ? 1 : 0;
-                                    hasSp2 = speciesByDataset.TryGetValue(ds.DatasetId, out set) && set.Contains(SpeciesBId ?? "") ? 1 : 0;
-                                    if ((hasSp1 == 1) && (hasSp2 == 1))
-                                        {
-                                        A++;
-                                        }
-                                    else if ((hasSp1 == 1) && (hasSp2 == 0))
-                                        {
-                                        B++;
-                                        }
-                                    else if ((hasSp1 == 0) && (hasSp2 == 1))
-                                        {
-                                        C++;
-                                        }
-                                    else
-                                        {
-                                        D++;
-                                        }
-                                    }
-                                cnt++;
-                                N = A + B + C + D;
-                                Ae = (double) (A + B) * (A + C) / N;
-                                Be = (double) (A + B) * (B + D) / N;
-                                Ce = (double) (C + D) * (A + C) / N;
-                                De = (double) (C + D) * (B + D) / N;
-                                int denom = (A + B) * (C + D) * (A + C) * (B + D);
-                                if (denom == 0)
-                                    {
-                                    result = "(?)"; //chi2 undefined
-                                    }
+                                    A++;
+                                }
+                                else if ((hasSp1 == 1) && (hasSp2 == 0))
+                                {
+                                    B++;
+                                }
+                                else if ((hasSp1 == 0) && (hasSp2 == 1))
+                                {
+                                    C++;
+                                }
                                 else
-                                    {
-                                    chi2 = Math.Pow(Math.Abs(A * D - B * C), 2) * N / (double) denom;
-                                    if ((chi2 > 3.84) && (A > Ae))
-                                        {
-                                        result = "(+)";
-                                        }
-                                    else if ((chi2 > 3.84) && (A <= Ae))
-                                        {
-                                        result = "(-)";
-                                        }
-                                    else if ((chi2 <= 3.84))
-                                        {
-                                        result = "(x)";
-                                        }
-                                    else
-                                        {
-                                        result = "(?)";
-                                        }
-                                    }
-                                if ((result == "(+)") || (result == "(-)"))
-                                    {
-                                    lstAssociationResults.Add(new AssociationResult
-                                        {
-                                        SpeciesAId = lstSelectedSpeciess [i].SciName,
-                                        SpeciesBId = (lstSpeciesFlorAn.FirstOrDefault(s => s.AcceptedId == lstNetSpeciesListA [j].AcceptedId)?.SciName) ?? lstNetSpeciesListA [j].AcceptedId,
-                                        A = A,
-                                        B = B,
-                                        C = C,
-                                        D = D,
-                                        Ae = Ae,
-                                        Be = Be,
-                                        Ce = Ce,
-                                        De = De,
-                                        chi2 = chi2,
-                                        result = result
-                                        });
-                                    cntR++;
-                                    }
-                                if (cnt % 200 == 0)
-                                    {
-                                    //using mod200 to slowDown refreshing of pageProgressBar
-                                    progressPercent = (int) (((double) cnt / _recs) * 100);
-                                    _cmd = $"calculating association of {i.ToString()} / associations found: {cntR}";
-                                    StateHasChanged();
-                                    }
+                                {
+                                    D++;
                                 }
                             }
-                        //keep sets names
-                        appState.SetSetName("associations in:" + lstSelectedSets [0].SetName);
-                        _cmd = "ShowAssociationResults";
-                        lstAssociationResults = lstAssociationResults.OrderByDescending(x => x.result).ThenByDescending(x => x.chi2).ToList();
-                        Console.WriteLine($">>>>>>> DONE!");
+
+                            cnt++;
+                            N = A + B + C + D;
+                            Ae = (double)(A + B) * (A + C) / N;
+                            Be = (double)(A + B) * (B + D) / N;
+                            Ce = (double)(C + D) * (A + C) / N;
+                            De = (double)(C + D) * (B + D) / N;
+                            int denom = (A + B) * (C + D) * (A + C) * (B + D);
+                            if (denom == 0)
+                            {
+                                result = "(?)"; //chi2 undefined
+                            }
+                            else
+                            {
+                                chi2 = Math.Pow(Math.Abs(A * D - B * C), 2) * N / (double)denom;
+                                if ((chi2 > 3.84) && (A > Ae))
+                                {
+                                    result = "(+)";
+                                }
+                                else if ((chi2 > 3.84) && (A <= Ae))
+                                {
+                                    result = "(-)";
+                                }
+                                else if ((chi2 <= 3.84))
+                                {
+                                    result = "(x)";
+                                }
+                                else
+                                {
+                                    result = "(?)";
+                                }
+                            }
+
+                            if ((result == "(+)") || (result == "(-)"))
+                            {
+                                lstAssociationResults.Add(new AssociationResult
+                                {
+                                    SpeciesAId = lstSelectedSpeciess[i].SciName,
+                                    SpeciesBId = (lstSpeciesFlorAn.FirstOrDefault(s => s.AcceptedId == lstNetSpeciesListA[j].AcceptedId)?.SciName) ?? lstNetSpeciesListA[j].AcceptedId,
+                                    A = A,
+                                    B = B,
+                                    C = C,
+                                    D = D,
+                                    Ae = Ae,
+                                    Be = Be,
+                                    Ce = Ce,
+                                    De = De,
+                                    chi2 = chi2,
+                                    result = result
+                                });
+                                cntR++;
+                            }
+
+                            if (cnt % 200 == 0)
+                            {
+                                //using mod200 to slowDown refreshing of pageProgressBar
+                                progressPercent = (int)(((double)cnt / _recs) * 100);
+                                _cmd = $"calculating association of {i.ToString()} / associations found: {cntR}";
+                                StateHasChanged();
+                            }
                         }
-                    catch (Exception ex)
-                        {
-                        Console.WriteLine($"ERROR:\r\n {ex.ToString()}");
-                        throw;
-                        }
-                    break;
                     }
+
+                    //keep sets names
+                    appState.SetSetName("associations in:" + lstSelectedSets[0].SetName);
+                    _cmd = "ShowAssociationResults";
+                    lstAssociationResults = lstAssociationResults.OrderByDescending(x => x.result).ThenByDescending(x => x.chi2).ToList();
+                    Console.WriteLine($">>>>>>> DONE!");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"ERROR:\r\n {ex.ToString()}");
+                    throw;
+                }
+
+                break;
+            }
             case "selectspecies4somethingelese":
-                    {
-                    break;
-                    }
+            {
+                break;
             }
         }
-    private async Task DownloadMatrixAsCSV ()
-        {
+    }
+
+    private async Task DownloadMatrixAsCSV()
+    {
         var csv = BuildMatrixCsv(lstOccurrenceData);
         var bytes = Encoding.UTF8.GetBytes(csv);
         var base64 = Convert.ToBase64String(bytes);
@@ -621,9 +671,10 @@ else
             "text/csv",
             base64
         );
-        }
-    public static string BuildMatrixCsv (List<Occurrence> lstOccurrenceData)
-        {
+    }
+
+    public static string BuildMatrixCsv(List<Occurrence> lstOccurrenceData)
+    {
         //1.Distinct species (AcceptedId -> display name)
         var speciesMap = lstOccurrenceData
             .GroupBy(o => o.AcceptedId)
@@ -645,67 +696,77 @@ else
         //Header row: "Species" then dataset abbreviations
         sb.Append("Species");
         foreach (var ds in datasetList)
-            {
+        {
             sb.Append(',');
             sb.Append(EscapeCsv(ds.DatasetName));
-            }
+        }
+
         sb.AppendLine();
         //One row per species
         foreach (var sp in speciesMap)
-            {
+        {
             sb.Append(EscapeCsv(sp.Value));
             foreach (var ds in datasetList)
-                {
+            {
                 sb.Append(',');
                 sb.Append(presence.Contains((sp.Key, ds.DatasetId)) ? '1' : '0');
-                }
-            sb.AppendLine();
             }
-        return sb.ToString();
+
+            sb.AppendLine();
         }
-    private static string EscapeCsv (string value)
-        {
+
+        return sb.ToString();
+    }
+
+    private static string EscapeCsv(string value)
+    {
         if (string.IsNullOrEmpty(value))
             return "";
         if (value.Contains(',') || value.Contains('"') || value.Contains('\n'))
             return "\"" + value.Replace("\"", "\"\"") + "\"";
         return value;
-        }
-    private void BtnCloseAnalysisDiversityResults ()
-        {
+    }
+
+    private void BtnCloseAnalysisDiversityResults()
+    {
         _cmd = "diversity";
         StateHasChanged();
-        }
-    private void BtnCloseAnalysisFVResults ()
-        {
+    }
+
+    private void BtnCloseAnalysisFVResults()
+    {
         _cmd = "fvalue";
         StateHasChanged();
-        }
-    private void BtnCloseAnalysisFlorAnResults ()
-        {
+    }
+
+    private void BtnCloseAnalysisFlorAnResults()
+    {
         _cmd = "floran";
         StateHasChanged();
-        }
-    private void BtnCloseAnalysisMultivarFlorAnResults ()
-        {
+    }
+
+    private void BtnCloseAnalysisMultivarFlorAnResults()
+    {
         _cmd = "multivarfloran";
         StateHasChanged();
-        }
-    private void BtnCloseAnalysisCompareSetsResults ()
-        {
+    }
+
+    private void BtnCloseAnalysisCompareSetsResults()
+    {
         _cmd = "comparesets";
         StateHasChanged();
-        }
-    private void BtnCloseAnalysisAssociationResults ()
-        {
+    }
+
+    private void BtnCloseAnalysisAssociationResults()
+    {
         _cmd = "association";
         StateHasChanged();
-        }
+    }
 
     //methods
-    public async Task<string> BuildRScript_Association ()
-        {
-        var path = Path.Combine(Env.WebRootPath, "scripts", "analysis_association.R");
+    public async Task<string> BuildRScript_Association()
+    {
+        var path = Path.Combine(Env.WebRootPath, "scripts", "analysis_association.r");
         string rScript = await File.ReadAllTextAsync(path);
         rScript = @"
         ## ===========================================================================
@@ -735,35 +796,40 @@ else
 
         " + rScript;
         return rScript;
-        }
+    }
 
-    private async Task ScrollToTop ()
-        {
+    private async Task ScrollToTop()
+    {
         await JS.InvokeVoidAsync("scrollToTop");
-        }
-    public string PersianDate (DateTimeOffset? dt)
-        {
+    }
+
+    public string PersianDate(DateTimeOffset? dt)
+    {
         if ((Convert.ToInt32(appState.UserTags) & 2) == 2)
-            {
+        {
             return feService.ToPersianDate(dt.ToString());
-            }
+        }
         else
-            {
+        {
             return dt?.ToString("yyyy-MM-dd HH:mm");
-            }
-        }
-    public void BtnHelp ()
-        {
-        _cmd = _cmd == "help" ? "" : "help";
-        StateHasChanged();
-        }
-    private void BtnCancel ()
-        {
-        _cmd = "";
-        StateHasChanged();
-        }
-    public void BtnBack ()
-        {
-        Navman.NavigateTo("/Switchboard");
         }
     }
+
+    public void BtnHelp()
+    {
+        _cmd = _cmd == "help" ? "" : "help";
+        StateHasChanged();
+    }
+
+    private void BtnCancel()
+    {
+        _cmd = "";
+        StateHasChanged();
+    }
+
+    public void BtnBack()
+    {
+        Navman.NavigateTo("/Switchboard");
+    }
+
+}
