@@ -407,6 +407,7 @@ else
                 }
                 else if (appState.Cmd == "ExportOccurrenceDataAsCSV")
                 {
+                    @* export r-script and cvs-dataFile for analysis on client *@
                     _cmd = "waitforoperationtocomplete";
                     StateHasChanged();
                     lstNetSpeciesListA = await feService.Get_SetxNetSpeciesList(lstSelectedSets[0].SetId, lstSelectedSets[0].SelectedSubset);
