@@ -145,14 +145,11 @@ else
                                     }
                                 else
                                     {
-
-                                        <div class="d-flex align-items-center" style="color:indianred; font-weight:bold;font-size:small">
-                                            <MudFabMenu OpenOnMouseHover="false" StartIcon="@Icons.Material.Outlined.Menu" Size="Size.Medium" Color="Color.Dark" Variant="Variant.Text" Direction="Direction.Right">
-                                            <MudFabMenuItem StartIcon="@Icons.Material.Filled.EditNote" Color="Color.Primary" OnClick="() => BtnEditNoteInDialog(notex)" Title="edit" />
-                                            <MudFabMenuItem StartIcon="@Icons.Material.Filled.Notes" Color="Color.Primary" OnClick="() => BtnShowNoteInDialog(notex)" Title="show note" />
-                                            <MudFabMenuItem StartIcon="@Icons.Material.Filled.DriveFileMove" Color="Color.Dark" OnClick="() => BtnMoveNote(notex.NoteId)" Title="move to notebook" />
-                                            <MudFabMenuItem StartIcon="@Icons.Material.Filled.Delete" Color="Color.Secondary" OnClick="() => BtnDeleteNote(notex.NoteId)" Title="delete" />
-                                            </MudFabMenu>
+                                        <div class="d-flex align-items-center justify-content-ledt" style="color:indianred; font-weight:bold;font-size:small">
+                                        <MudIconButton Icon="@Icons.Material.Filled.EditNote" Color="Color.Primary" OnClick="() => BtnEditNoteInDialog(notex)" Title="edit" />
+                                        <MudIconButton Icon="@Icons.Material.Filled.Notes" Color="Color.Primary" OnClick="() => BtnShowNoteInDialog(notex)" Title="show note" />
+                                        <MudIconButton Icon="@Icons.Material.Filled.DriveFileMove" Color="Color.Dark" OnClick="() => BtnMoveNote(notex.NoteId)" Title="move to notebook" />
+                                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Dark" OnClick="() => BtnDeleteNote(notex.NoteId)" Title="delete" />
                                         </div>
                                     }
                                 </MudCardContent>
@@ -320,8 +317,12 @@ else
         }
     public async Task CreateNote ()
         {
+        appState.SetNoteText("");
+        appState.SetNoteDateTime(DateTime.Now.AddHours(-3).AddMinutes(-30).ToString());
+        appState.SetNoteDueDateTime(DateTime.Now.AddHours(-3).AddMinutes(-30).ToString()); //add 4:30 for 8:00AM
+        appState.SetNoteRefId(Convert.ToInt32(appState.UserId)); //for quickNote(t): NoteReferenceId = UserId
         appState.SetNoteRefType(13);
-        appState.SetNoteRefId(Convert.ToInt32(appState.UserId));
+        appState.SetNoteTags(0); //8:ToDo
         appState.SetCmd("cmdCreateNote");
         StateHasChanged();
         //After the Modal_CreateNote is closed, HandleModalClose will refresh the list

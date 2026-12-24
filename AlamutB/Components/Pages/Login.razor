@@ -196,19 +196,11 @@
             //welocome
             Snackbar.Add($"\n\nwelcome {user.UserNickname}!", Severity.Success, opt => { opt.VisibleStateDuration = 1000; opt.ShowTransitionDuration = 300; opt.HideTransitionDuration = 300; });
             lstDueNotes = await feService.Read_NotesDue(user.UserId, ((user.UserTags & 8) == 8) ? 14 : 7);
-            if (lstDueNotes.Count > 0)
+            if ((lstDueNotes.Count > 0) & ((user.UserTags & 4) == 4))
                 {
-                if ((user.UserTags & 4) == 4)
-                    {
-                    foreach (Note dueNote in lstDueNotes)
-                        {
-                        Snackbar.Add($"{(dueNote.NoteText.Length > 30 ? dueNote.NoteText.Substring(0, 30) + " ..." : dueNote.NoteText)}", Severity.Info, opt => { opt.VisibleStateDuration = 5000; opt.ShowTransitionDuration = 800; opt.HideTransitionDuration = 800; });
-                        }
-                    }
-                else
-                    {
-                    Snackbar.Add($"you have {lstDueNotes.Count()} reminder notes", Severity.Info, opt => { opt.VisibleStateDuration = 5000; opt.ShowTransitionDuration = 800; opt.HideTransitionDuration = 800; });
-                    }
+                Snackbar.Add($"reminders: {lstDueNotes.Count()}", Severity.Info, opt => { opt.VisibleStateDuration = 5000; opt.ShowTransitionDuration = 800; opt.HideTransitionDuration = 800; });
+                // foreach (Note reminder in lstDueNotes)
+                //     Snackbar.Add($"{(reminder.NoteText.Length > 30 ? reminder.NoteText.Substring(0, 30) + " ..." : reminder.NoteText)}", Severity.Info, opt => { opt.VisibleStateDuration = 5000; opt.ShowTransitionDuration = 800; opt.HideTransitionDuration = 800; });
                 }
             await Task.Delay(1);
             Navman.NavigateTo("/Switchboard");

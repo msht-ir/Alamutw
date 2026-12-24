@@ -18,9 +18,17 @@
     {
     <Modal_CreateNote OnClose="HandleModalClose" />
     }
-    <div class="container" style="max-width:600px; margin: 0 auto;">
+else if (appState.Cmd == "cmdShowNoteInDialog")
+    {
+    <Modal_ShowNote OnClose="HandleModalClose" />
+    }
+else if (appState.Cmd == "cmdUpdateNote")
+    {
+    <Modal_CreateNote OnClose="HandleModalClose" />
+    }
+    <div class="container" style="max-width:800px; margin: 0 auto;">
         <div style="text-align: center;">
-            <div style="text-align: center;margin-top:50px;margin-bottom:20px;">
+            <div style="text-align: center;margin-top:30px;margin-bottom:20px;">
             @if (_accountType.Trim() == "superuser account")
                 {
                 <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:darkgoldenrod"> @_accountType</span></p>
@@ -38,7 +46,7 @@
                 <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:green"> @_accountType</span></p>
                 }
             </div>
-        <hr style="color:red;margin-bottom:50px;" />
+        <hr style="color:red;margin-bottom:15px;" />
             <div class="d-flex gap-5 justify-content-center">
                 <button class="btn btn-link pulse-animation" @onclick='() => GotoPage("LM")'>
                 <img src="/img/icoTaxonomy.png" width="38" title="ListMaker" />
@@ -104,10 +112,19 @@
                 </button>
             </div>
         <br />
-        <br />
-        <hr style="color:red;margin-top:30px;" />
+        @* <hr style="color:red;margin-top:20px;" /> *@
+        @* <div style="text-align: center;margin-top:50px;">
+                <MudButton Variant="Variant.Filled"
+                       EndIcon="@Icons.Material.Filled.ArrowBack"
+                       Size="Size.Small"
+                       OnClick="@(() => GotoLogin())"
+                       Style="color:indianred;padding-left:60px;padding-right:60px">
+                Logout
+                </MudButton>
+            </div> *@
+        @* <hr style="color:red;margin-bottom:15px;" /> *@
         @* DRAWER Reminders *@
-            <MudExpansionPanel MaxHeight="1200" Expanded="false" Style="background-color:whitesmoke">
+        @* <MudExpansionPanel MaxHeight="1200" Expanded="false" Style="background-color:whitesmoke">
                 <TitleContent>
                     <div class="d-flex">
                     <MudIcon Icon="@Icons.Material.Filled.AlarmOn" Color="Color.Warning" class="mr-3"></MudIcon>
@@ -150,7 +167,6 @@
                                                 }
                                             </div>
                                         <hr>
-                                        @* ToDo Notes Buttons *@
                                             <div class="d-flex align-items-center text-start" style="text-align:center; color:indianred; font-weight:bold;font-size:small">
                                             <MudIconButton Icon="@Icons.Material.Filled.EditNote" Color="Color.Primary" OnClick="() => BtnEditNoteInDialog(dueNotex)" />
                                             <MudIconButton Icon="@Icons.Material.Filled.Notes" Color="Color.Dark" OnClick="() => BtnShowNoteInDialog(dueNotex)" />
@@ -164,9 +180,9 @@
                         }
                     </div>
                 </ChildContent>
-            </MudExpansionPanel>
-        @* DRAWER Calendar *@
-            <MudExpansionPanel MaxHeight="1200" Expanded="false" Style="background-color:whitesmoke">
+            </MudExpansionPanel> *@
+        @* DRAWER calendar *@
+        @* <MudExpansionPanel MaxHeight="1600" Expanded="false" Style="background-color:whitesmoke">
                 <TitleContent>
                     <div class="d-flex">
                     <MudIcon Icon="@Icons.Material.Filled.CalendarMonth" Color="Color.Primary" class="mr-3"></MudIcon>
@@ -176,33 +192,25 @@
                     </div>
                 </TitleContent>
                 <ChildContent>
-                    <MudCalendar T="ColoredCalendarItem" Items="@calendarEvents" Culture="@(new CultureInfo("fa-IR"))" @bind-CurrentDay="_currentDay" CellRangeSelected="OnCalendarCellSelected">
-                        <CellTemplate>
-                            <div class="d-flex flex-column align-center">
-                                <MudTooltip Text="@context.Text" Placement="Placement.Top">
-                                    <MudChip T="string"
-                                         Size="Size.Small"
-                                         Color="@context.ItemColor"
-                                         ondblclick="@(() => BtnCalendarItemDblClicked(context))"
-                                         Label="true">
-                                    @(context.Text.Length <= 8 ? context.Text : context.Text.Substring(0, 8))
-                                    </MudChip>
-                                </MudTooltip>
-                            </div>
-                        </CellTemplate>
-                    </MudCalendar>
                 </ChildContent>
-            </MudExpansionPanel>
-        <hr style="color:red;margin-top:20px;" />
-            <div style="text-align: center;margin-top:50px;">
-                <MudButton Variant="Variant.Filled"
-                       EndIcon="@Icons.Material.Filled.ArrowBack"
-                       Size="Size.Small"
-                       OnClick="@(() => GotoLogin())"
-                       Style="color:indianred;padding-left:60px;padding-right:60px">
-                Logout
-                </MudButton>
-            </div>
+            </MudExpansionPanel> *@
+        <hr style="color:red;margin-bottom:35px;" />
+            <MudCalendar T="ColoredCalendarItem" Items="@calendarEvents" Culture="@( ((Convert.ToInt32(appState.UserTags) & 2) == 2) ? new CultureInfo("fa-IR") : new CultureInfo("en-US"))" @bind-CurrentDay="_currentDay" CellRangeSelected="OnCalendarCellSelected">
+                <CellTemplate>
+                    <div class="d-flex flex-column align-center">
+                        <MudTooltip Text="@context.Text" Placement="Placement.Top">
+                            <MudChip T="string"
+                                 Size="Size.Small"
+                                 Color="@context.ItemColor"
+                                 ondblclick="@(() => BtnCalendarItemDblClicked(context))"
+                                 Label="true">
+                            @(context.Text.Length <= 8 ? context.Text : context.Text.Substring(0, 8))
+                            </MudChip>
+                        </MudTooltip>
+                    </div>
+                </CellTemplate>
+            </MudCalendar>
+
         </div>
     </div>
 @code
@@ -242,7 +250,7 @@
             _accountType = " silver account";
         else
             _accountType = " demo account";
-        await BtnReadReminderNotes ();
+        await BtnReadReminderNotes();
         }
     protected override async Task OnAfterRenderAsync (bool firstRender)
         {
@@ -271,7 +279,7 @@
     //notes and reminders
     public async Task BtnReadReminderNotes ()
         {
-        lstDueNotes.Clear ();
+        lstDueNotes.Clear();
         user.UserTags = Convert.ToInt32(appState.UserTags);
         user.UserId = Convert.ToInt32(appState.UserId);
         if ((user.UserTags & 4) == 4)
@@ -294,6 +302,7 @@
         }
     public async Task BtnCreateNote ()
         {
+        appState.SetNoteText("");
         appState.SetNoteDateTime(DateTime.Now.AddHours(-3).AddMinutes(-30).ToString());
         appState.SetNoteDueDateTime(_currentDay.AddHours(4).AddMinutes(30).ToString()); //add 4:30 for 8:00AM
         appState.SetNoteRefId(Convert.ToInt32(appState.UserId)); //for quickNote(t): NoteReferenceId = UserId
@@ -309,13 +318,16 @@
         appState.SetSelectedNoteId(note.NoteId);
         appState.SetNoteRefId(note.RefId);
         appState.SetNoteRefName(note.RefName);
-        appState.SetNoteRefType (13);
-
+        appState.SetNoteRefType(note.RefType);
         appState.SetNoteDateTime(note.NoteDateTime.ToString("yyyy-MM-dd HH:mm"));
         appState.SetNoteDueDateTime(note.NoteDueDateTime?.ToString("yyyy-MM-dd HH:mm")); //use ? because note.NoteDueDateTime is nullable
         appState.SetNoteText(note.NoteText);
         appState.SetNoteUserId(note.UserId);
-        //appState.SetNoteTags(note.IsRtl);
+        int _noteTag = 0;
+        _noteTag += note.IsRtl ? 1 : 0;
+        _noteTag += note.IsShared ? 2 : 0;
+        _noteTag += note.IsTodo ? 8 : 0;
+        appState.SetNoteTags(_noteTag);
         appState.SetCmd("cmdUpdateNote");
         await BtnReadReminderNotes();
         StateHasChanged();
@@ -332,8 +344,12 @@
         appState.SetNoteDueDateTime(note.NoteDueDateTime?.ToString("yyyy-MM-dd HH:mm")); //use ? becuse note.NoteDueDateTime is nullable
         appState.SetNoteText(note.NoteText);
         appState.SetNoteUserId(note.UserId);
-        //appState.SetNoteTags(note.IsRtl);
-        appState.SetCmd("ShowNoteInDialog");
+        int _noteTag = 0;
+        _noteTag += note.IsRtl ? 1 : 0;
+        _noteTag += note.IsShared ? 2 : 0;
+        _noteTag += note.IsTodo ? 8 : 0;
+        appState.SetNoteTags(_noteTag);
+        appState.SetCmd("cmdShowNoteInDialog");
         StateHasChanged();
         }
     public async Task BtnRemoveReminderTag (Note note)
@@ -396,13 +412,27 @@
     //calendar
     public string PersianDate (DateTimeOffset? dt)
         {
-        if ((Convert.ToInt32(appState.UserTags) & 4) == 4)
+        if ((Convert.ToInt32(appState.UserTags) & 2) == 2)
             {
             return feService.ToPersianDate(dt.ToString());
             }
         else
             {
             return dt?.ToString("yyyy-MM-dd HH:mm");
+            }
+        }
+    private async Task OnCalendarCellSelected (DateRange range)
+        {
+        if (range.Start.HasValue)
+            {
+            _currentDay = range.Start.Value;
+            var message = new MarkupString($"<hr>Do you want to <span style='color:indianred'>CREATE new</span> Todo-Note?<br><br><div style='text-align:center'><img src='/img/icoCalendar.png' width='40'/></div><br><hr>");
+            bool? confirmResult = await DialogService.ShowMessageBoxAsync(title: "Confirm", markupMessage: message, yesText: "Yes", cancelText: "Cancel");
+            if (confirmResult == true)
+                {
+                await BtnCreateNote();
+                appState.SetClps("");
+                }
             }
         }
     private async Task BtnCalendarItemDblClicked (ColoredCalendarItem _item)
@@ -420,26 +450,12 @@
                     }
             case 2:
                     {
-                    //todoNote
+                    //reminderNote
                     List<Note> nt = lstDueNotes.Where(x => x.NoteId == _item.ItemId).Select(x => x).ToList();
                     await BtnEditNoteInDialog(nt [0]);
-                    appState.SetClps("");
+                    StateHasChanged();
                     break;
                     }
-            }
-        }
-    private async Task OnCalendarCellSelected (DateRange range)
-        {
-        if (range.Start.HasValue)
-            {
-            _currentDay = range.Start.Value;
-            var message = new MarkupString($"<hr>Do you want to <span style='color:indianred'>CREATE new</span> Todo-Note?<br><br><div style='text-align:center'><img src='/img/icoCalendar.png' width='40'/></div><br><hr>");
-            bool? confirmResult = await DialogService.ShowMessageBoxAsync(title: "Confirm", markupMessage: message, yesText: "Yes", cancelText: "Cancel");
-            if (confirmResult == true)
-                {
-                await BtnCreateNote();
-                appState.SetClps("");
-                }
             }
         }
     //methods
@@ -495,6 +511,7 @@
         }
     private async Task HandleModalClose ()
         {
+        await BtnReadReminderNotes();
         StateHasChanged();
         }
 

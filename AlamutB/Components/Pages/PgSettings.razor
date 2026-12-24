@@ -93,19 +93,19 @@ else
                         <div>
                         @* Remind Due Notes *@
                             <MudSwitch @bind-Value="_remindDueNotes"
-                                   Label="remind due notes"
+                                   Label="show reminders"
                                    Color="Color.Secondary"
                                    Dense="true"
                                    Style="margin-top:20px;font-family:Tahoma;"
-                                   title="نمايش يادآوري يادداشت هاي سررسيد شده">
+                                   title="نمايش يادداشت هاي يادآوري">
                             </MudSwitch>
                         @* Due Notes +/-Days *@
                             <MudSwitch @bind-Value="_dueNotesDays7"
-                                   Label=@("seek  ±7 days")
+                                   Label=@("remind: ±60 days")
                                    Color="Color.Success"
                                    Dense="true"
                                    Style="margin-top:5px;font-family:Tahoma;"
-                                   title="يادداشت هاي 14 روز گذشته و آينده">
+                                   title="يادداشت هاي 60 روز گذشته و آينده">
                             </MudSwitch>
                         @* Persian Calendar *@
                             <MudSwitch @bind-Value="_useFaCalendar"
@@ -143,9 +143,9 @@ else
 <br />
 <br />
 
-    <script>
+    @* <script>
     window.scrollToTop = () => { window.scrollTo({ top: 0, behavior: 'smooth' }); };
-    </script>
+    </script> *@
 
 
 @code {

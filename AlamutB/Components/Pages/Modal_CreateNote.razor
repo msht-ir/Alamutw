@@ -40,25 +40,37 @@
                             <span style="color:royalblue; font-weight:bold;">
                             @appState.NoteRefName
                             </span>
+                            <MudExpansionPanel MaxHeight="1200" Expanded="false" Style="background-color:whitesmoke">
+                                <TitleContent>
+                                    <div class="d-flex">
+                                    <MudIcon Icon="@Icons.Material.Filled.CalendarMonth" Color="Color.Primary" class="mr-3"></MudIcon>
+                                        <MudText>
+                                        <span style="font-weight:normal;color:rgb(100,90,90);font-family:'Segoe UI'; font-size:medium;"> created at </span>
+                                        </MudText>
+                                    </div>
+                                </TitleContent>
+                                <ChildContent>
+                                    <div class="d-flex gap-4 mb-3">
+                                    <MudDatePicker Label="date"
+                                                   @bind-Date="_date"
+                                                   Culture="@_persianCulture"
+                                                   DateFormat="yyyy-MM-dd"
+                                                   Variant="Variant.Text"
+                                                   Elevation="12"
+                                                   Margin="Margin.Dense"
+                                                   Modal="true" />
+                                    <MudTimePicker Label="time"
+                                                   @bind-Time="_time"
+                                                   TimeFormat="HH:mm"
+                                                   Variant="Variant.Text"
+                                                   PickerVariant="PickerVariant.Dialog"
+                                                   Dense="true" />
+                                    </div>
+                                </ChildContent>
+                            </MudExpansionPanel>
                             <MudContainer MaxWidth="MaxWidth.Small" Class="mt-2 px-0">
                                 <MudCard Class="mx-0">
                                     <MudCardContent Style="background-color:whitesmoke;">
-                                        <div class="d-flex gap-4 mb-3">
-                                        <MudDatePicker Label="date"
-                                                       @bind-Date="_date"
-                                                       Culture="@_persianCulture"
-                                                       DateFormat="yyyy-MM-dd"
-                                                       Variant="Variant.Text"
-                                                       Elevation="12"
-                                                       Margin="Margin.Dense"
-                                                       Modal="true" />
-                                        <MudTimePicker Label="time"
-                                                       @bind-Time="_time"
-                                                       TimeFormat="HH:mm"
-                                                       Variant="Variant.Text"
-                                                       PickerVariant="PickerVariant.Dialog"
-                                                       Dense="true" />
-                                        </div>
                                     <MudTextField T="string"
                                                   Label="@($"{note.NoteText?.Length ?? 0} / 4000")"
                                                   @bind-Value="note.NoteText"
@@ -67,26 +79,11 @@
                                                   Lines="18"
                                                   AutoResize="true"
                                                   Style=@($"width:100%;direction:{(note.IsRtl ? "rtl" : "ltr")};font-size:13px;font-family:{(note.IsRtl ? "'Segoe UI'" : "'Courier New', Courier, monospace")};color:black;") />
-                                    @* noteTags (checkbox) *@
-                                        <div class="d-flex gap-4 mb-3 justify-content-center align-items-center">
-                                            <MudCheckBox @bind-Value="note.IsTodo"
-                                                     Label="reminder"
-                                                     Color="Color.Dark">
-                                            </MudCheckBox>
-                                            <MudCheckBox @bind-Value="note.IsShared"
-                                                     Label="shared"
-                                                     Color="Color.Secondary">
-                                            </MudCheckBox>
-                                            <MudCheckBox @bind-Value="note.IsRtl"
-                                                     Label="rtl"
-                                                     Color="Color.Primary">
-                                            </MudCheckBox>
-                                        </div>
                                     @* todo - date and time *@
                                     @if (note.IsTodo)
                                         {
-                                        <hr style="color:red;" />
-                                            <div class="d-flex gap-4 mb-3">
+                                        @* <hr style="color:red;" /> *@
+                                            <div class="d-flex gap-4 mb-4 mt-4">
                                             <MudDatePicker Label="due date"
                                                            @bind-Date="_dueDate"
                                                            Culture="@_persianCulture"
@@ -103,16 +100,37 @@
                                                            Dense="true" />
                                             </div>
                                         }
+                                    @* noteTags *@
+                                        <div class="d-flex gap-4 mb-4 justify-content-center align-items-center">
+                                        <MudToggleIconButton Toggled="note.IsTodo"
+                                                             ToggledChanged="OnReminderToggleChanged"
+                                                             Icon="@Icons.Material.Filled.AlarmOff"
+                                                             Color="@Color.Dark"
+                                                             ToggledIcon="@Icons.Material.Filled.AlarmOn"
+                                                             ToggledColor="@Color.Warning" />
+                                        <MudToggleIconButton Toggled="note.IsShared"
+                                                             ToggledChanged="OnShareToggleChanged"
+                                                             Icon="@Icons.Material.Filled.StopScreenShare"
+                                                             Color="@Color.Dark"
+                                                             ToggledIcon="@Icons.Material.Filled.ScreenShare"
+                                                             ToggledColor="@Color.Warning" />
+                                        <MudToggleIconButton Toggled="note.IsRtl"
+                                                             ToggledChanged="OnRtlToggleChanged"
+                                                             Icon="@Icons.Material.Filled.FormatTextdirectionRToL"
+                                                             Color="@Color.Dark"
+                                                             ToggledIcon="@Icons.Material.Filled.FormatTextdirectionRToL"
+                                                             ToggledColor="@Color.Warning" />
+                                        </div>
                                     @* Buttons *@
                                     @if (appState.Cmd == "cmdCreateNote")
                                         {
-                                            <div class="d-flex gap-2 justify-content-center" style="text-align:center;margin-top:50px;">
+                                            <div class="d-flex gap-2 justify-content-center" style="text-align:center;">
                                                 <MudButton Variant="Variant.Outlined"
                                                        Size="Size.Small"
                                                        Color="Color.Primary"
                                                        StartIcon="@Icons.Material.Filled.Save"
                                                        @onclick="BtnCreateNote">
-                                                Save note
+                                                Save
                                                 </MudButton>
                                                 <MudButton Variant="Variant.Outlined"
                                                        Size="Size.Small"
@@ -131,7 +149,7 @@
                                                        Color="Color.Primary"
                                                        StartIcon="@Icons.Material.Filled.Save"
                                                        @onclick="BtnUpdateNote">
-                                                Update note
+                                                Update
                                                 </MudButton>
                                                 <MudButton Variant="Variant.Outlined"
                                                        Size="Size.Small"
@@ -190,7 +208,6 @@
     int _PersianYear = 0;
     int _PersianMonth = 0;
     int _PersianDay = 0;
-
     //LifeCycleEvents
     protected override async Task OnInitializedAsync ()
         {
@@ -252,6 +269,21 @@
         IsOpen = false; //at top of page
         }
     //methods
+    public void OnReminderToggleChanged (bool toggled)
+        {
+        note.IsTodo = toggled;
+        StateHasChanged ();
+        }
+    public void OnShareToggleChanged (bool toggled)
+        {
+        note.IsShared = toggled;
+        StateHasChanged ();
+        }
+    public void OnRtlToggleChanged (bool toggled)
+        {
+        note.IsRtl = toggled;
+        StateHasChanged ();
+        }
     public async Task BtnCreateNote ()
         {
         if (note.NoteText.Trim() == "")

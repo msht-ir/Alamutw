@@ -870,8 +870,11 @@ else
     public async Task CreateStickyNote ()
         {
         //refTypes: 1:ApgGroup 2:Order 3 ّFamily 4:Genus 5:Species 6:DatasetFL 7:DatasetCN 8:DatasetLM 9:Station 10:Set 11:SetData 12:Section 13:User'sNote
+        appState.SetNoteDateTime(DateTime.Now.AddHours(-3).AddMinutes(-30).ToString());
+        appState.SetNoteDueDateTime(DateTime.Now.AddHours(-3).AddMinutes(-30).ToString());
+        appState.SetNoteRefId(Convert.ToInt32(appState.UserId)); //for quickNote(t): NoteReferenceId = UserId
         appState.SetNoteRefType(13);
-        appState.SetNoteRefId(Convert.ToInt32(appState.UserId));
+        appState.SetNoteTags(8); //8:ToDo
         appState.SetCmd("cmdCreateNote");
         StateHasChanged();
         //After the Modal_CreateNote is closed, HandleModalClose will refresh the list
@@ -880,11 +883,18 @@ else
     //Notes
     public async Task BtnCreateNewSectionNote (Section section)
         {
+        //refTypes: 1:ApgGroup 2:Order 3 ّFamily 4:Genus 5:Species 6:DatasetFL 7:DatasetCN 8:DatasetLM 9:Station 10:Set 11:SetData 12:Section 13:User'sNote
+        appState.SetNoteDateTime(DateTime.Now.AddHours(-3).AddMinutes(-30).ToString());
+        appState.SetNoteDueDateTime(DateTime.Now.AddHours(-3).AddMinutes(-30).ToString());
+        appState.SetNoteRefId(Convert.ToInt32(appState.UserId)); //for quickNote(t): NoteReferenceId = UserId
         appState.SetNoteRefType(12);
         appState.SetNoteRefId(section.SectionId);
         appState.SetNotebookId(section.NotebookId);
+        appState.SetNoteTags(8); //8:ToDo
         appState.SetCmd("cmdCreateNote");
         StateHasChanged();
+        //After the Modal_CreateNote is closed, HandleModalClose will refresh the list
+        //to handel close event, I added in the Modal_CreateNote: [Parameter] public EventCallback OnClose
         }
     public async Task BtnReadSectionNotes (Section section)
         {
