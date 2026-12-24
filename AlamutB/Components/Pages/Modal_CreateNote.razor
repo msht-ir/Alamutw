@@ -140,6 +140,13 @@
                                                        @onclick="BtnCancel">
                                                 Cancel
                                                 </MudButton>
+                                                <MudButton Variant="Variant.Outlined"
+                                                       Size="Size.Small"
+                                                       Color="Color.Secondary"
+                                                       StartIcon="@Icons.Material.Filled.Delete"
+                                                       @onclick="BtnDelete">
+                                                Delete
+                                                </MudButton>
                                             </div>
                                         }
                                     </MudCardContent>
@@ -320,9 +327,32 @@
             }
         }
     //calendar
-    public void BtnCancel ()
+    public async Task BtnCancel ()
         {
         appState.SetCmd("");
-        Close();
+        await Close();
         }
+    public async Task BtnDelete ()
+        {
+        note.NoteId = Convert.ToInt32(appState.SelectedNoteId);
+        appState.SetClps("SN");
+        var message = new MarkupString($"<hr><span style='color:indianred'>Delete</span> note? Are you sure?<br><br> <div style='text-align:center'><img src='/img/icoDelete1.png' width='40'/></div><br><hr>");
+        bool? confirmResult = await DialogService.ShowMessageBoxAsync(title: "Confirm", markupMessage: message, yesText: "Yes", cancelText: "No");
+        if (confirmResult == true)
+            {
+            bool result = await feService.Delete_Note(note.NoteId);
+            if (result)
+                {
+                Snackbar.Add($"deleted", Severity.Warning, opt => { opt.VisibleStateDuration = 1500; opt.ShowTransitionDuration = 300; opt.HideTransitionDuration = 300; });
+                appState.SetCmd("");
+                StateHasChanged();
+                await Close();
+                }
+            else
+                {
+                Snackbar.Add($"failed to delete note", Severity.Error, opt => { opt.VisibleStateDuration = 1500; opt.ShowTransitionDuration = 300; opt.HideTransitionDuration = 300; });
+                }
+            }
+        }
+
     }

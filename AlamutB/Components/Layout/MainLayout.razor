@@ -7,7 +7,7 @@
         <div class="sidebar">
         @if (Navman.Uri.Contains("/Login"))
             {
-            <NavMenuLogin />
+            <NavMenuDefault />
             }
         else if (Navman.Uri.Contains("/Switchboard"))
             {
@@ -15,35 +15,35 @@
             }
         else if (Navman.Uri.Contains("/PgNotebooks"))
             {
-            <NavMenuPgNotebooks />
+            <NavMenuSwitchboard />
             }
         else if (Navman.Uri.Contains("/PgStickyNotes"))
             {
-            <NavMenuPgStickyNotes />
+            <NavMenuSwitchboard />
             }
         else if (Navman.Uri.Contains("/PgListMaker"))
             {
-            <NavMenuPgListMaker />
+            <NavMenuSwitchboard />
             }
         else if (Navman.Uri.Contains("/PgCheckName"))
             {
-            <NavMenuPgCheckName />
+            <NavMenuSwitchboard />
             }
         else if (Navman.Uri.Contains("/PgDatasets"))
             {
-            <NavMenuPgDatasets />
+            <NavMenuSwitchboard />
             }
         else if (Navman.Uri.Contains("/PgSets"))
             {
-            <NavMenuPgSets />
+            <NavMenuSwitchboard />
             }
         else if (Navman.Uri.Contains("/PgAnalysis"))
             {
-            <NavMenuPgAnalysis />
+            <NavMenuSwitchboard />
             }
         else if (Navman.Uri.Contains("/Pg"))
             {
-            <NavMenuPgMisc />
+            <NavMenuSwitchboard />
             }
         else
             {
