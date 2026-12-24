@@ -562,9 +562,9 @@ namespace AlamutB.Backend
             return Ok (result);
             }
         [HttpPost ("Read_NotesDue")]
-        public async Task<ActionResult<List<Note>>> Read_NotesDue ([FromBody] int userId, [FromQuery] int nDays)
+        public async Task<ActionResult<List<Note>>> Read_NotesDue ([FromBody] int userId, [FromQuery] int userTags)
             {
-            var result = await _BeService.Read_NotesDueAsync (userId, nDays);
+            var result = await _BeService.Read_NotesDueAsync (userId, userTags);
             return Ok (result);
             }
         [HttpPost ("Read_Note")]

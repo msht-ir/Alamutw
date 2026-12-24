@@ -188,10 +188,9 @@ else
     <br/>
     <hr/>
     <div class="gap-4" style="display: flex;  justify-content: center; align-items: center;">
-        <button class="btn btn-link pulse-hover" @onclick="ScrollToTop">
-            <img src="/img/icoGotoTop2.png" width="32"/>
-        </button>
-    </div>
+        <MudIconButton Icon="@Icons.Material.Filled.ArrowCircleUp" Color="Color.Primary" OnClick="ScrollToTop" />
+        <MudIconButton Icon="@Icons.Material.Filled.ExitToApp" Color="Color.Dark" OnClick="BtnBack" />
+        </div>
 }
 
 @code {

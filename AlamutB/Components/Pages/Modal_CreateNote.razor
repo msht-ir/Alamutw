@@ -11,15 +11,15 @@
     string @title = (appState.Cmd == "cmdUpdateNote") ? "Edit note" : "New note";
     title += appState.NoteRefType switch
         {
-            1 =>  " : apg group",
-            2 =>  " : order",
-            3 =>  " : family",
-            4 =>  " : genus",
-            5 =>  " : species",
-            6 =>  " : floristic dataset",
-            7 =>  " : checkname dataset",
-            8 =>  " : listmaker dataset",
-            9 =>  " : station",
+            1 => " : apg group",
+            2 => " : order",
+            3 => " : family",
+            4 => " : genus",
+            5 => " : species",
+            6 => " : floristic dataset",
+            7 => " : checkname dataset",
+            8 => " : listmaker dataset",
+            9 => " : station",
             10 => " : set",
             11 => " : set item",
             12 => " : user's note",
@@ -69,17 +69,17 @@
                                                   Style=@($"width:100%;direction:{(note.IsRtl ? "rtl" : "ltr")};font-size:13px;font-family:{(note.IsRtl ? "'Segoe UI'" : "'Courier New', Courier, monospace")};color:black;") />
                                     @* noteTags (checkbox) *@
                                         <div class="d-flex gap-4 mb-3 justify-content-center align-items-center">
-                                            <MudCheckBox @bind-Value="note.IsRtl"
-                                                     Label="Rtl"
-                                                     Color="Color.Primary">
+                                            <MudCheckBox @bind-Value="note.IsTodo"
+                                                     Label="reminder"
+                                                     Color="Color.Dark">
                                             </MudCheckBox>
                                             <MudCheckBox @bind-Value="note.IsShared"
-                                                     Label="Shared"
+                                                     Label="shared"
                                                      Color="Color.Secondary">
                                             </MudCheckBox>
-                                            <MudCheckBox @bind-Value="note.IsTodo"
-                                                     Label="Todo"
-                                                     Color="Color.Dark">
+                                            <MudCheckBox @bind-Value="note.IsRtl"
+                                                     Label="rtl"
+                                                     Color="Color.Primary">
                                             </MudCheckBox>
                                         </div>
                                     @* todo - date and time *@
@@ -116,7 +116,7 @@
                                                 </MudButton>
                                                 <MudButton Variant="Variant.Outlined"
                                                        Size="Size.Small"
-                                                       Color="Color.Secondary"
+                                                       Color="Color.Dark"
                                                        StartIcon="@Icons.Material.Filled.Cancel"
                                                        @onclick="BtnCancel">
                                                 Cancel
@@ -135,7 +135,7 @@
                                                 </MudButton>
                                                 <MudButton Variant="Variant.Outlined"
                                                        Size="Size.Small"
-                                                       Color="Color.Secondary"
+                                                       Color="Color.Dark"
                                                        StartIcon="@Icons.Material.Filled.Cancel"
                                                        @onclick="BtnCancel">
                                                 Cancel
@@ -203,33 +203,29 @@
         note.UserId = Convert.ToInt32(appState.UserId);
         note.RefType = Convert.ToInt32(appState.NoteRefType);
         note.RefId = Convert.ToInt32(appState.NoteRefId);
-        if (appState.NoteDateTimeDue == "1900-01-01 00:00")
+        if (appState.NoteDueDateTime == "1900-01-01 00:00")
             {
-            appState.SetNoteDateTimeDue(DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
+            appState.SetNoteDueDateTime(DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
             }
-        //edit mode
-        if (appState.Cmd == "cmdUpdateNote")
-            {
-            //DT1 (NoteDateTime)
-            DateTimeOffset dT1Offset = DateTimeOffset.Parse(appState.NoteDateTime);
-            _PersianYear = dT1Offset.Year;
-            _PersianMonth = dT1Offset.Month;
-            _PersianDay = dT1Offset.Day;
-            _date = dT1Offset.LocalDateTime;
-            _time = ((Convert.ToInt32(appState.UserTags) & 2) == 2) ? dT1Offset.TimeOfDay.Add(new TimeSpan(+3, +30, 0)) : dT1Offset.TimeOfDay;
-            //DT2 (NoteDateTimeDue)
-            DateTimeOffset dT2Offset = DateTimeOffset.Parse(appState.NoteDateTimeDue);
-            _PersianYear = dT2Offset.Year;
-            _PersianMonth = dT2Offset.Month;
-            _PersianDay = dT2Offset.Day;
-            _dueDate = dT2Offset.LocalDateTime;
-            _dueTime = ((Convert.ToInt32(appState.UserTags) & 2) == 2) ? dT2Offset.TimeOfDay.Add(new TimeSpan(+3, +30, 0)) : dT2Offset.TimeOfDay;
-            //END PARSE DATETIME
-            note.NoteText = appState.NoteText ?? "";
-            note.IsRtl = Convert.ToBoolean(appState.NoteTags & 1);
-            note.IsShared = Convert.ToBoolean(appState.NoteTags & 2);
-            note.IsTodo = Convert.ToBoolean(appState.NoteTags & 8);
-            }
+        //DT1: NoteDateTime / Now (for new note)
+        DateTimeOffset dT1Offset = DateTimeOffset.Parse(appState.NoteDateTime);
+        _PersianYear = dT1Offset.Year;
+        _PersianMonth = dT1Offset.Month;
+        _PersianDay = dT1Offset.Day;
+        _date = dT1Offset.LocalDateTime;
+        _time = ((Convert.ToInt32(appState.UserTags) & 2) == 2) ? dT1Offset.TimeOfDay.Add(new TimeSpan(+3, +30, 0)) : dT1Offset.TimeOfDay;
+        //DT2 (NoteDueDateTime)
+        DateTimeOffset dT2Offset = DateTimeOffset.Parse(appState.NoteDueDateTime);
+        _PersianYear = dT2Offset.Year;
+        _PersianMonth = dT2Offset.Month;
+        _PersianDay = dT2Offset.Day;
+        _dueDate = dT2Offset.LocalDateTime;
+        _dueTime = ((Convert.ToInt32(appState.UserTags) & 2) == 2) ? dT2Offset.TimeOfDay.Add(new TimeSpan(+3, +30, 0)) : dT2Offset.TimeOfDay;
+        //END PARSE DATETIME
+        note.NoteText = appState.NoteText ?? "";
+        note.IsRtl = Convert.ToBoolean(appState.NoteTags & 1);
+        note.IsShared = Convert.ToBoolean(appState.NoteTags & 2);
+        note.IsTodo = Convert.ToBoolean(appState.NoteTags & 8);
         _persianCulture = ((Convert.ToInt32(appState.UserTags) & 2) == 2) ? new CultureInfo("fa-IR") : new CultureInfo("en-US");
         _hasFetched = true;
         }
@@ -265,11 +261,11 @@
             }
         else
             {
-            note.UserId = Convert.ToInt32 (appState.UserId);
+            note.UserId = Convert.ToInt32(appState.UserId);
             DateTime _dt1 = _date.Value.Date + _time.Value;
             DateTime _dt2 = _dueDate.Value.Date + _dueTime.Value;
             note.NoteDateTime = _dt1.ToUniversalTime();   //convert time to utc
-            note.NoteDateTimeDue = (note.IsTodo) ? _dt2.ToUniversalTime() : null;
+            note.NoteDueDateTime = (note.IsTodo) ? _dt2.ToUniversalTime() : null;
             // _hasFetched = false;
             int result = await feService.Create_Note(note);
             if (result > 0)
@@ -307,7 +303,7 @@
             DateTime _dt1 = _date.Value.Date + _time.Value;
             DateTime _dt2 = _dueDate.Value.Date + _dueTime.Value;
             note.NoteDateTime = _dt1.ToUniversalTime();   //convert time to utc;
-            note.NoteDateTimeDue = (note.IsTodo) ? _dt2.ToUniversalTime() : null;
+            note.NoteDueDateTime = (note.IsTodo) ? _dt2.ToUniversalTime() : null;
             //notice: noteText and noteTags are bind
             //not neccessary, but just to ensure everything is ok:
             _hasFetched = false;

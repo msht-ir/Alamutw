@@ -50,9 +50,7 @@ else if (appState.Cmd == "cmdCreateNote")
 else
     {
         <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-2 px-0">
-            <button class="btn btn-link pulse-hover" @onclick="BtnAddNewDataset">
-            <img src="/img/icoAdd1.png" width="22" />
-            </button>
+        <MudIconButton Icon="@Icons.Material.Filled.AddBox" Color="Color.Primary" Title="add new" OnClick="() => BtnAddNewDataset()" />
         </MudContainer>
         <EditForm Model="lstNotes">
         @* ADD NEW DATASET *@
@@ -86,9 +84,7 @@ else
                                       AdornmentIcon="@Icons.Material.Filled.Search"
                                       OnAdornmentClick="@(() => FilterDatasets (_datasetFilter))"
                                       Class="my-textfield" />
-                            <button class="btn btn-link" style="margin-left:20px;" Title="show all" @onclick="BtnShowAllDatasets">
-                            <img src="/img/icoList1.png" width="20" />
-                            </button>
+                        <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Dark" style="margin-left:20px;margin-top:10px;" Title="list all" OnClick="() => BtnShowAllDatasets()" />
                         </div>
                     <br />
                     <br />
@@ -479,9 +475,7 @@ else
                                                 }
                                             </table>
                                         @* Close the List (BOTTOM) *@
-                                            <button class="btn btn-link pulse-hover" @onclick="CloseSpeciesList">
-                                            <img src="/img/icoGotoTop2.png" width="32" />
-                                            </button>
+                                        <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Dark" OnClick="CloseSpeciesList" />
                                         </MudCardContent>
                                     </MudCard>
                                 }
@@ -494,14 +488,8 @@ else
         <br />
         @* FOOTER *@
             <div class="gap-4" style="display: flex;  justify-content: center; align-items: center;">
-            @* <MudIconButton OnClick="BtnBack"
-                           Icon="@Icons.Material.Filled.Menu"
-                           Color="Color.Primary"
-                           Size="Size.Large"
-                           Title="Switchboard" /> *@
-                <button class="btn btn-link pulse-hover" @onclick="ScrollToTop">
-                <img src="/img/icoGotoTop2.png" width="32" />
-                </button>
+            <MudIconButton Icon="@Icons.Material.Filled.ArrowCircleUp" Color="Color.Primary" OnClick="ScrollToTop" />
+            <MudIconButton Icon="@Icons.Material.Filled.ExitToApp" Color="Color.Dark" OnClick="BtnBack" />
             </div>
         </EditForm>
     <br />

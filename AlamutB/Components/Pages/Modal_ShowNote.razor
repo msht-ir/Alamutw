@@ -68,34 +68,12 @@
                         </div>                        
                         }
                     <br />
-                    <div style="text-align:center">
-                        <MudMenu Label="actions" Variant="Variant.Outlined" Color="Color.Tertiary" StartIcon="@Icons.Material.Filled.Menu" EndIcon="@Icons.Material.Filled.KeyboardArrowDown" Size="Size.Small" Dense="true">
-                            <MudMenuItem @onclick="BtnEditNote">
-                                <button class="btn btn-link">
-                                    <img src="/img/icoRename.png" title="edit this note ويرايش" alt="FontSize" width="28"/>
-                                </button>
-                                edit
-                            </MudMenuItem>
-                            <MudMenuItem @onclick="BtnChangeFontSize">
-                                <button class="btn btn-link">
-                                    <img src="/img/icoFontSize.png" title="Font Size  تغيير انداز فونت" alt="FontSize" width="26"/>
-                                </button>
-                                font size
-                            </MudMenuItem>
-                            <MudMenuItem @onclick="BtnDeleteNote">
-                                <button class="btn btn-link">
-                                    <img src="/img/icoDelete1.png" width="22" title="delete note"/>
-                                </button>
-                                delete
-                            </MudMenuItem>
-                        </MudMenu>
-                    </div>
-                    <hr />
-                    <div style="text-align:center">
-                        <button class="btn btn-link" @onclick="Close">
-                            <img src="/img/icoBack3.png" width="40" title="back" />
-                        </button>
-                    </div>
+                        <div style="text-align:center">
+                        <MudIconButton Icon="@Icons.Material.Filled.EditNote" Color="Color.Primary" OnClick="BtnEditNote" />
+                        <MudIconButton Icon="@Icons.Material.Filled.FormatSize" Color="Color.Success" OnClick="BtnChangeFontSize" />
+                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Secondary" OnClick="BtnDeleteNote" />
+                        <MudIconButton Icon="@Icons.Material.Filled.ExitToApp" Color="Color.Dark" OnClick="Close" />
+                        </div>
                 </div>
             </div>
         </div>

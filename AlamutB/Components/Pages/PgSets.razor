@@ -12,33 +12,32 @@
 
 <div class="d-flex" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
     <h2 style="color:royalblue; font-style:italic">Sets</h2>
-            @if(_accountType.Trim() == "admin account")
-                {
-                <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:darkgoldenrod"> @_accountType</span></p>
-                }
-            else if(_accountType.Trim() == "gold account")
-                {
-                <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:darkgoldenrod"> @_accountType</span></p>
-                }
-            else if(_accountType.Trim() == "silver account")
-                {
-                <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:gray"> @_accountType</span></p>
-                }
-            else if(_accountType.Trim() == "demo account")
-                {
-                <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:green"> @_accountType</span></p>
-                }    </div>
+    @if (_accountType.Trim() == "admin account")
+        {
+        <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:darkgoldenrod"> @_accountType</span></p>
+        }
+    else if (_accountType.Trim() == "gold account")
+        {
+        <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:darkgoldenrod"> @_accountType</span></p>
+        }
+    else if (_accountType.Trim() == "silver account")
+        {
+        <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:gray"> @_accountType</span></p>
+        }
+    else if (_accountType.Trim() == "demo account")
+        {
+        <p style="font-size:large;font-style:italic;color:royalblue">@appState.UserNickname <span style="font-style:normal;font-size:x-small;color:green"> @_accountType</span></p>
+        }
+    </div>
 @if (!_hasFetched)
     {
     <_ScanSheets />
     }
 else
     {
-        <hr />
+    <hr />
         <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-2 px-0">
-            <button class="btn btn-link pulse-hover" @onclick="BtnAddNewSet">
-            <img src="/img/icoAdd1.png" width="24" />
-            </button>
+        <MudIconButton Icon="@Icons.Material.Filled.AddBox" Color="Color.Primary" Title="add new" OnClick="() => BtnAddNewSet()" />
         </MudContainer>
     @if (appState.Cmd == "ShowNoteInDialog")
         {
@@ -50,7 +49,7 @@ else
             <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-1 mb-4 px-0">
                 <MudCard Class="mx-0">
                     <MudCardContent Style="background-color:rgba(240,240,240);">
-                        <div class="d-flex">
+                        <div class="d-flex align-content-center align-items-center justify-content-center g-4">
                         <MudTextField T="string"
                                       @ref="refSet"
                                       @bind-Value="_setText"
@@ -63,9 +62,7 @@ else
                                       OnAdornmentClick='()=>CreateSet (_setText)'
                                       Style="font-family:Tahoma;"
                                       Class="my-textfield" />
-                            <button class="btn btn-link" style="margin-left:20px;" Title="back to list" @onclick="BtnCancel">
-                            <img src="/img/icoList1.png" width="20" />
-                            </button>
+                        <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Dark" style="margin-left:20px;margin-top:15px;" Title="back to list" OnClick="() => BtnCancel()" />
                         </div>
                     <br />
                     </MudCardContent>
@@ -95,9 +92,7 @@ else
                                           AdornmentIcon="@Icons.Material.Filled.Search"
                                           OnAdornmentClick="@(() => FilterSets (_setFilter))"
                                           Class="my-textfield" />
-                                <button class="btn btn-link" style="margin-left:20px;" Title="show all" @onclick="BtnShowAllSets">
-                                <img src="/img/icoList1.png" width="20" />
-                                </button>
+                            <MudIconButton Icon="@Icons.Material.Filled.List" Color="Color.Primary" Title="show all" OnClick="() => BtnShowAllSets()" />
                             </div>
                         <br />
                         <br />
@@ -316,12 +311,8 @@ else
                                                                         </span>
                                                                     </ItemTemplate>
                                                                 </MudAutocomplete>
-                                                                <button class="btn btn-link" style="margin-left:20px;" Title="show all" @onclick="BtnShowAllDatasets">
-                                                                <img src="/img/icoList1.png" width="20" />
-                                                                </button>
-                                                                <button class="btn btn-link pulse-hover" @onclick="CloseDatasetsList">
-                                                                <img src="/img/icoCancel.png" width="18" />
-                                                                </button>
+                                                            <MudIconButton Icon="@Icons.Material.Filled.List" Color="Color.Primary" OnClick="() => BtnShowAllDatasets()" />
+                                                            <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Dark" OnClick="() => CloseDatasetsList()" />
                                                             </div>
                                                         <br />
                                                         @foreach (Dataset dataset in lstDatasets)
@@ -336,14 +327,11 @@ else
                                                                 </div>
                                                             }
                                                         <hr style="color:royalblue;margin-top:50px" />
-                                                        @* Add Selected Datasets to the Set *@
-                                                            <button class="btn btn-link pulse-hover" @onclick="() => AddSelectedDatasetsToSet(set.SetId)">
-                                                            <img src="/img/icoAdd0.png" width="24" title="add datasets to this set" />
-                                                            </button>
-                                                        @* Close the List *@
-                                                            <button class="btn btn-link pulse-hover" @onclick="CloseDatasetsList">
-                                                            <img src="/img/icoGotoTop2.png" width="26" />
-                                                            </button>
+                                                        @if (lstDatasets.Count > 0)
+                                                            {
+                                                            <MudIconButton Icon="@Icons.Material.Filled.Save" Color="Color.Primary" OnClick="() => AddSelectedDatasetsToSet(set.SetId)" />
+                                                            }
+                                                        <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Dark" OnClick="CloseDatasetsList" />
                                                         </MudCardContent>
                                                     </MudCard>
                                                 </MudContainer>
@@ -351,18 +339,9 @@ else
                                         else
                                             {
                                                 <div class="d-flex gap-4 align-items-center justify-content-center">
-                                                @* Add Datasets *@
-                                                    <button class="btn btn-link pulse-hover" @onclick="() => BtnAddDatasetsToSet(set.SetId)">
-                                                    <img src="/img/icoAdd1.png" width="22" title="add datasets to this set" />
-                                                    </button>
-                                                @* Close List of Datasets *@
-                                                    <button class="btn btn-link pulse-hover" @onclick="CloseSetDataList">
-                                                    <img src="/img/icoGotoTop2.png" width="24" />
-                                                    </button>
-                                                @* Save Subsets Changes *@
-                                                    <button class="btn btn-link pulse-hover" @onclick="() => BtnSaveSubsets(set)">
-                                                    <img src="/img/icoSave2.png" width="22" title="save changes to subsets" />
-                                                    </button>
+                                                <MudIconButton Icon="@Icons.Material.Filled.AddBox" Color="Color.Primary" OnClick="() => BtnAddDatasetsToSet(set.SetId)" />
+                                                <MudIconButton Icon="@Icons.Material.Filled.Save" Color="Color.Dark" OnClick="() => BtnSaveSubsets(set)" />
+                                                <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Dark" OnClick="CloseSetDataList" />
                                                 </div>
                                             }
                                         </MudCardContent>
@@ -382,9 +361,8 @@ else
     <br />
     @* GOTO TOP *@
         <div class="gap-4" style="display: flex;  justify-content: center; align-items: center;">
-            <button class="btn btn-link pulse-hover" @onclick="ScrollToTop">
-            <img src="/img/icoGotoTop2.png" width="32" />
-            </button>
+        <MudIconButton Icon="@Icons.Material.Filled.ArrowCircleUp" Color="Color.Primary" OnClick="ScrollToTop" />
+        <MudIconButton Icon="@Icons.Material.Filled.ExitToApp" Color="Color.Dark" OnClick="BtnBack" />
         </div>
 
     }
@@ -627,13 +605,13 @@ else
         if ((user.UserTags & 384) == 0)
             {
             //384:256+128(admin+gold)
-            Snackbar.Add ("full search not available for silver/demo accounts", Severity.Info);
-            lstDatasets = new ();
-            lstDatasets = await feService.Read_Datasets (user.UserId, 1);
+            Snackbar.Add("full search not available for silver/demo accounts", Severity.Info);
+            lstDatasets = new();
+            lstDatasets = await feService.Read_Datasets(user.UserId, 1);
             }
         else
             {
-            lstDatasets = await feService.Read_Datasets(0, 1); //notice: userId>0: get users owned datasets | userId=0:get all datasets        
+            lstDatasets = await feService.Read_Datasets(0, 1); //notice: userId>0: get users owned datasets | userId=0:get all datasets
             }
         StateHasChanged();
         }
@@ -699,7 +677,7 @@ else
         if ((user.UserTags & 384) == 0)
             {
             //384:256+128(admin+gold)
-            Snackbar.Add ("full search not available for silver/demo accounts", Severity.Info);
+            Snackbar.Add("full search not available for silver/demo accounts", Severity.Info);
             lstDatasets = new();
             lstDatasets = await feService.Read_Datasets(user.UserId, 1);
             lstDatasets = lstDatasets.Where(d => d.DatasetName?.Contains(_datasetFilter, StringComparison.OrdinalIgnoreCase) == true).ToList();
@@ -792,7 +770,7 @@ else
         }
     private async Task OnCountryChanged (int newValue)
         {
-        if((user.UserTags & 384) == 0)
+        if ((user.UserTags & 384) == 0)
             {
             //384:256+128(admin+gold)
             Snackbar.Add("not available in silver / demo account", Severity.Info);
@@ -805,7 +783,7 @@ else
                 {
                 lstDatasets = await feService.Read_DatasetsByCountryId(_countryId);
                 }
-            StateHasChanged();            
+            StateHasChanged();
             }
         }
     private async Task ReadCoutries ()

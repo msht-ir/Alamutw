@@ -866,9 +866,9 @@ namespace AlamutB.Service
                 return new List<Note> ();
                 }
             }
-        public async Task<List<Note>> Read_NotesDue (int userId, int nDays)
+        public async Task<List<Note>> Read_NotesDue (int userId, int userTags)
             {
-            var response = await _http.PostAsJsonAsync ($"api/Read_NotesDue?nDays={nDays}", userId);
+            var response = await _http.PostAsJsonAsync ($"api/Read_NotesDue?userTags={userTags}", userId);
             if (response.IsSuccessStatusCode)
                 {
                 List<Note>? lstDueNotes = await response.Content.ReadFromJsonAsync<List<Note>> ();

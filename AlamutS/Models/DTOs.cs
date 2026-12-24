@@ -343,7 +343,7 @@ namespace AlamutS.Models
         public int RefId { get; set; } = 0;
         public string RefName { get; set; } = "";
         public DateTimeOffset NoteDateTime { get; set; } = new DateTimeOffset ();
-        public DateTimeOffset? NoteDateTimeDue { get; set; } = new DateTimeOffset ();
+        public DateTimeOffset? NoteDueDateTime { get; set; } = new DateTimeOffset ();
         public string NoteText { get; set; } = "";
         public int NoteTags { get; set; } = 0;
         public bool IsRtl

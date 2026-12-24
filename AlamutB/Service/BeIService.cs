@@ -127,7 +127,7 @@ namespace AlamutB.Services2Backend
         #region NOTE
         Task<bool> Create_NoteAsync (Note note);
         Task<List<Note>> Read_NotesAsync (int refType, int refId);
-        Task<List<Note>> Read_NotesDueAsync (int userId, int nDays);
+        Task<List<Note>> Read_NotesDueAsync (int userId, int usertags);
         Task<Note> Read_NoteAsync (int noteId);
         Task<bool> Update_NoteAsync (Note note);
         Task<bool> Delete_NotesAsync (int refType, int refId);

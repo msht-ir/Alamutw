@@ -2723,7 +2723,7 @@ namespace AlamutB.Services2Backend
                 cmd.Parameters.AddWithValue ("@RefType", note.RefType);
                 cmd.Parameters.AddWithValue ("@RefId", note.RefId);
                 cmd.Parameters.AddWithValue ("@NoteDateTime", note.NoteDateTime);
-                cmd.Parameters.AddWithValue ("@NoteDateTimeDue", (object) note.NoteDateTimeDue ?? DBNull.Value); //using DBNull instead of null
+                cmd.Parameters.AddWithValue ("@NoteDueDateTime", (object) note.NoteDueDateTime ?? DBNull.Value); //using DBNull instead of null
                 cmd.Parameters.AddWithValue ("@NoteText", note.NoteText);
                 cmd.Parameters.AddWithValue ("@NoteTags", note.NoteTags);
                 await cnn.OpenAsync ();
@@ -2761,7 +2761,7 @@ namespace AlamutB.Services2Backend
                         RefType = reader.GetInt32 (2),
                         RefId = reader.GetInt32 (3),
                         NoteDateTime = reader.GetDateTimeOffset (4),
-                        NoteDateTimeDue = reader.GetDateTimeOffset (5),
+                        NoteDueDateTime = reader.GetDateTimeOffset (5),
                         NoteText = reader.GetString (6),
                         NoteTags = reader.GetInt32 (7),
                         });
@@ -2776,7 +2776,7 @@ namespace AlamutB.Services2Backend
                 return new List<Note> ();
                 }
             }
-        public async Task<List<Note>> Read_NotesDueAsync (int userId, int nDays)
+        public async Task<List<Note>> Read_NotesDueAsync (int userId, int userTags)
             {
             string? connString = _config.GetConnectionString ("cnni");
             string sql = "DT.Read_NotesDue";
@@ -2787,7 +2787,7 @@ namespace AlamutB.Services2Backend
                 SqlCommand cmd = new (sql, cnn);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue ("@UserId", userId);
-                cmd.Parameters.AddWithValue ("@Days", nDays);
+                cmd.Parameters.AddWithValue ("@UserTags", userTags);
                 SqlDataReader reader = await cmd.ExecuteReaderAsync ();
                 List<Note> lstNotes = new List<Note> ();
                 while (await reader.ReadAsync ())
@@ -2799,7 +2799,7 @@ namespace AlamutB.Services2Backend
                         RefType = reader.GetInt32 (2),
                         RefId = reader.GetInt32 (3),
                         NoteDateTime = reader.GetDateTimeOffset (4),
-                        NoteDateTimeDue = reader.GetDateTimeOffset (5),
+                        NoteDueDateTime = reader.GetDateTimeOffset (5),
                         NoteText = reader.GetString (6),
                         NoteTags = reader.GetInt32 (7),
                         });
@@ -2834,7 +2834,7 @@ namespace AlamutB.Services2Backend
                     note.RefType = reader.GetInt32 (2);
                     note.RefId = reader.GetInt32 (3);
                     note.NoteDateTime = reader.GetDateTimeOffset (4);
-                    note.NoteDateTimeDue = reader.GetDateTimeOffset (5);
+                    note.NoteDueDateTime = reader.GetDateTimeOffset (5);
                     note.NoteText = reader.GetString (6);
                     note.NoteTags = reader.GetInt32 (7);
                     }
@@ -2862,7 +2862,7 @@ namespace AlamutB.Services2Backend
                 cmd.Parameters.AddWithValue ("@RefType", note.RefType);
                 cmd.Parameters.AddWithValue ("@RefId", note.RefId);
                 cmd.Parameters.AddWithValue ("@NoteDateTime", note.NoteDateTime);
-                cmd.Parameters.AddWithValue ("@NoteDateTimeDue", (object) note.NoteDateTimeDue ?? DBNull.Value); //using DBNull instead of null
+                cmd.Parameters.AddWithValue ("@NoteDueDateTime", (object) note.NoteDueDateTime ?? DBNull.Value); //using DBNull instead of null
                 cmd.Parameters.AddWithValue ("@NoteText", note.NoteText);
                 cmd.Parameters.AddWithValue ("@NoteTags", note.NoteTags);
                 await cnn.OpenAsync ();

@@ -14,7 +14,7 @@
 @inject FeService feService
 @inject AppState appState
 
-@if (appState.Cmd == "CreateNote")
+@if (appState.Cmd == "cmdCreateNote")
     {
     <Modal_CreateNote OnClose="HandleModalClose" />
     }
@@ -124,12 +124,12 @@
                             <div class="mt-3 @_noteDirection">
                                 <MudContainer MaxWidth="MaxWidth.Small" Class="mt-2 px-0">
                                     <MudCard Class="mx-0">
-                                        <MudCardContent Style="background-color:whitesmoke;">
+                                        <MudCardContent Style="background-color:rgb(254,254,254);">
                                             <div class="d-flex align-items-center" style="text-align:center; color:indianred; font-weight:bold;font-size:small">
                                             @if (dueNotex.IsTodo)
                                                 {
                                                 <img class="pulse-hover" src="/img/icoClockRed.png" width="20" style="margin-right:7px" />
-                                                @PersianDate(dueNotex.NoteDateTimeDue)
+                                                @PersianDate(dueNotex.NoteDueDateTime)
                                                 }
                                             else
                                                 {
@@ -150,23 +150,12 @@
                                                 }
                                             </div>
                                         <hr>
-                                        @* dueNotes Buttons *@
+                                        @* ToDo Notes Buttons *@
                                             <div class="d-flex align-items-center text-start" style="text-align:center; color:indianred; font-weight:bold;font-size:small">
-                                                <button class="btn btn-link pulse-hover" @onclick="() => BtnRemoveDueNoteTag(dueNotex)">
-                                                <img src="/img/icoOn.png" width="26" title="set as not-Todo" />
-                                                </button>
-                                                <button class="btn btn-link pulse-hover" @onclick="() => BtnEditNoteInDialog(dueNotex)">
-                                                <img src="/img/icoEditPen.png" width="22" title="edit note" />
-                                                </button>
-                                            @if (dueNotex.NoteText.Length > 100)
-                                                {
-                                                    <button class="btn btn-link pulse-animation" @onclick="() => BtnShowNoteInDialog(dueNotex)">
-                                                    <img src="/img/icoNoteSticky2.png" width="22" title="show note expanded" />
-                                                    </button>
-                                                }
-                                                <button class="btn btn-link pulse-hover" @onclick="() => BtnDeleteNote(dueNotex)">
-                                                <img src="/img/icoDelete1.png" width="22" title="edit note" />
-                                                </button>
+                                            <MudIconButton Icon="@Icons.Material.Filled.EditNote" Color="Color.Primary" OnClick="() => BtnEditNoteInDialog(dueNotex)" />
+                                            <MudIconButton Icon="@Icons.Material.Filled.Notes" Color="Color.Dark" OnClick="() => BtnShowNoteInDialog(dueNotex)" />
+                                            <MudIconButton Icon="@Icons.Material.Filled.AlarmOn" Color="Color.Warning" OnClick="() => BtnRemoveReminderTag(dueNotex)" />
+                                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Dark" OnClick="() => BtnDeleteNote(dueNotex)" />
                                             </div>
                                         </MudCardContent>
                                     </MudCard>
@@ -205,7 +194,6 @@
                 </ChildContent>
             </MudExpansionPanel>
         <hr style="color:red;margin-top:20px;" />
-
             <div style="text-align: center;margin-top:50px;">
                 <MudButton Variant="Variant.Filled"
                        EndIcon="@Icons.Material.Filled.ArrowBack"
@@ -232,8 +220,8 @@
         {
         public Color ItemColor { get; set; } = Color.Primary; // MudBlazor's Color enum
         public int ItemType { get; set; } = 0; // types: 1: StudentExam 2: TodoNote
-        public int ItemId { get; set; } = 0;   // Id of the StudentExam or the Note
-        public int CourseId { get; set; } = 0;   // Id of the Course (of the Exam)
+        public int ItemId { get; set; } = 0;           // Id of the StudentExam or the Note
+        public int CourseId { get; set; } = 0;         // Id of the Course (of the Exam)
         public string CourseName { get; set; } = "";   // name of the Course (of the Exam)
         }
     private List<ColoredCalendarItem> calendarEvents = new();
@@ -254,6 +242,7 @@
             _accountType = " silver account";
         else
             _accountType = " demo account";
+        await BtnReadReminderNotes ();
         }
     protected override async Task OnAfterRenderAsync (bool firstRender)
         {
@@ -279,61 +268,142 @@
         {
         appState.OnChange -= TriggerRender;
         }
+    //notes and reminders
     public async Task BtnReadReminderNotes ()
         {
+        lstDueNotes.Clear ();
         user.UserTags = Convert.ToInt32(appState.UserTags);
         user.UserId = Convert.ToInt32(appState.UserId);
-        if ((user.UserTags & 16) == 16)
+        if ((user.UserTags & 4) == 4)
             {
-            // lstDueNotes = await feService.Read_DueNotes(user.UserId, user.UserTags);
+            lstDueNotes = await feService.Read_NotesDue(user.UserId, user.UserTags);
             }
         //set Calendar
         calendarEvents.Clear();
-        // foreach (Note nt in lstDueNotes)
-        //     {
-        //     calendarEvents.Add(new ColoredCalendarItem
-        //         {
-        //         Start = nt.NoteDueDateTime?.DateTime.AddHours(3).AddMinutes(30) ?? DateTime.Today,
-        //         Text = nt.NoteText,
-        //         ItemType = 2,
-        //         ItemId = nt.NoteId
-        //         });
-        //     }
-        // lstCourses = await feService.Read_Courses(user.UserId);
-        // foreach (Course crs in lstCourses)
-        //     {
-        //     lstCourseExams = await feService.Read_Exams(crs.CourseId);
-        //     foreach (Exam ex in lstCourseExams)
-        //         {
-        //         if ((ex.ExamTags & 1) == 0)
-        //             {
-        //             calendarEvents.Add(new ColoredCalendarItem
-        //                 {
-        //                 Start = ex.ExamDateTime.DateTime.AddHours(3).AddMinutes(30),
-        //                 Text = ex.ExamTitle + " ( -> " + PersianDate(ex.ExamDateTime.DateTime.AddHours(3).AddMinutes(30)) + " )",
-        //                 ItemType = 1,
-        //                 ItemId = ex.ExamId,
-        //                 CourseId = ex.CourseId,
-        //                 CourseName = crs.CourseName,
-        //                 ItemColor = Color.Dark
-        //                 });
-        //             }
-        //         else
-        //             {
-        //             calendarEvents.Add(new ColoredCalendarItem
-        //                 {
-        //                 Start = ex.ExamDateTime.DateTime.AddHours(3).AddMinutes(30),
-        //                 Text = ex.ExamTitle + " ( -> " + PersianDate(ex.ExamDateTime.DateTime.AddHours(3).AddMinutes(30)) + " )",
-        //                 ItemType = 1,
-        //                 ItemId = ex.ExamId,
-        //                 CourseId = ex.CourseId,
-        //                 CourseName = crs.CourseName,
-        //                 ItemColor = Color.Warning
-        //                 });
-        //             }
-        //         }
-        //     }
+        foreach (Note nt in lstDueNotes)
+            {
+            calendarEvents.Add(new ColoredCalendarItem
+                {
+                Start = nt.NoteDueDateTime?.DateTime.AddHours(3).AddMinutes(30) ?? DateTime.Today,
+                Text = nt.NoteText,
+                ItemType = 2,
+                ItemId = nt.NoteId
+                });
+            }
         StateHasChanged();
+        }
+    public async Task BtnCreateNote ()
+        {
+        appState.SetNoteDateTime(DateTime.Now.AddHours(-3).AddMinutes(-30).ToString());
+        appState.SetNoteDueDateTime(_currentDay.AddHours(4).AddMinutes(30).ToString()); //add 4:30 for 8:00AM
+        appState.SetNoteRefId(Convert.ToInt32(appState.UserId)); //for quickNote(t): NoteReferenceId = UserId
+        appState.SetNoteRefType(13);
+        appState.SetNoteTags(8); //8:ToDo
+        appState.SetCmd("cmdCreateNote");
+        StateHasChanged();
+        //After the Modal_CreateNote is closed, HandleModalClose will refresh the list
+        //to handel close event, I added in the Modal_CreateNote: [Parameter] public EventCallback OnClose
+        }
+    public async Task BtnEditNoteInDialog (Note note)
+        {
+        appState.SetSelectedNoteId(note.NoteId);
+        appState.SetNoteRefId(note.RefId);
+        appState.SetNoteRefName(note.RefName);
+        appState.SetNoteRefType (13);
+
+        appState.SetNoteDateTime(note.NoteDateTime.ToString("yyyy-MM-dd HH:mm"));
+        appState.SetNoteDueDateTime(note.NoteDueDateTime?.ToString("yyyy-MM-dd HH:mm")); //use ? because note.NoteDueDateTime is nullable
+        appState.SetNoteText(note.NoteText);
+        appState.SetNoteUserId(note.UserId);
+        //appState.SetNoteTags(note.IsRtl);
+        appState.SetCmd("cmdUpdateNote");
+        await BtnReadReminderNotes();
+        StateHasChanged();
+        //After the Modal_CreateNote is closed, HandleModalClose will refresh the list
+        //to handel close event, I added in the Modal_CreateNote: [Parameter] public EventCallback OnClose
+        }
+    public async Task BtnShowNoteInDialog (Note note)
+        {
+        appState.SetSelectedNoteId(note.NoteId);
+        appState.SetNoteRefId(note.RefId);
+        appState.SetNoteRefType(note.RefType);
+        appState.SetNoteRefName(note.RefName);
+        appState.SetNoteDateTime(note.NoteDateTime.ToString("yyyy-MM-dd HH:mm"));
+        appState.SetNoteDueDateTime(note.NoteDueDateTime?.ToString("yyyy-MM-dd HH:mm")); //use ? becuse note.NoteDueDateTime is nullable
+        appState.SetNoteText(note.NoteText);
+        appState.SetNoteUserId(note.UserId);
+        //appState.SetNoteTags(note.IsRtl);
+        appState.SetCmd("ShowNoteInDialog");
+        StateHasChanged();
+        }
+    public async Task BtnRemoveReminderTag (Note note)
+        {
+        var message = new MarkupString($"<hr><span style='color:indianred'>Remove</span> Todo tag from this note?<br><br><span style='font-weight:bold'>This note</span> will be a <span style='color:indianred'> simple note</span>!<br><br><div style='text-align:center'><img src='/img/icoOff.png' width='50'/></div><br><hr>");
+        bool? confirmResult = await DialogService.ShowMessageBoxAsync(title: "Confirm", markupMessage: message, yesText: "Yes", cancelText: "No");
+        if (confirmResult == true)
+            {
+            appState.SetNoteRefId(note.RefId);
+            note.NoteTags &= ~8;
+            bool result = await feService.Update_Note(note);
+            if (result)
+                {
+                await BtnReadReminderNotes();
+                StateHasChanged();
+                }
+            else
+                {
+                Snackbar.Add($"failed to clear Todo", Severity.Error, opt =>
+                {
+                    opt.VisibleStateDuration = 1500;
+                    opt.ShowTransitionDuration = 300;
+                    opt.HideTransitionDuration = 300;
+                });
+                }
+            }
+        }
+    public async Task BtnDeleteNote (Note note)
+        {
+        var message = new MarkupString($"<hr><span style='color:indianred'>Delete</span> this note?<br><br><span style='font-weight:bold'>This note</span> will be <span style='color:indianred'>deleted</span>!<br><br><div style='text-align:center'><img src='/img/icoDelete1.png' width='70'/></div><br><hr>");
+        bool? confirmResult = await DialogService.ShowMessageBoxAsync(title: "Confirm", markupMessage: message, yesText: "Yes", cancelText: "No");
+        if (confirmResult == true)
+            {
+            appState.SetNoteRefId(note.RefId);
+            bool result = await feService.Delete_Note(note.NoteId);
+            if (result)
+                {
+                Snackbar.Add($"deleted", Severity.Warning);
+                user.UserId = Convert.ToInt32(appState.UserId);
+                await BtnReadReminderNotes();
+                StateHasChanged();
+                }
+            else
+                {
+                Snackbar.Add($"failed to delete note", Severity.Error, opt =>
+                {
+                    opt.VisibleStateDuration = 1500;
+                    opt.ShowTransitionDuration = 300;
+                    opt.HideTransitionDuration = 300;
+                });
+                }
+            }
+        }
+    public void ReportUserNotes ()
+        {
+        user.UserId = Convert.ToInt32(appState.UserId);
+        appState.SetReturnPage("/Switchboard");
+        Navman.NavigateTo($"/T_ReportNotes/11/{user.UserId}");
+        }
+    //calendar
+    public string PersianDate (DateTimeOffset? dt)
+        {
+        if ((Convert.ToInt32(appState.UserTags) & 4) == 4)
+            {
+            return feService.ToPersianDate(dt.ToString());
+            }
+        else
+            {
+            return dt?.ToString("yyyy-MM-dd HH:mm");
+            }
         }
     private async Task BtnCalendarItemDblClicked (ColoredCalendarItem _item)
         {
@@ -372,121 +442,7 @@
                 }
             }
         }
-
-    //convert date
-    public string PersianDate (DateTimeOffset? dt)
-        {
-        if ((Convert.ToInt32(appState.UserTags) & 4) == 4)
-            {
-            return feService.ToPersianDate(dt.ToString());
-            }
-        else
-            {
-            return dt?.ToString("yyyy-MM-dd HH:mm");
-            }
-        }
-    public async Task BtnRemoveDueNoteTag (Note note)
-        {
-        var message = new MarkupString($"<hr><span style='color:indianred'>Remove</span> Todo tag from this note?<br><br><span style='font-weight:bold'>This note</span> will be a <span style='color:indianred'> simple note</span>!<br><br><div style='text-align:center'><img src='/img/icoOff.png' width='50'/></div><br><hr>");
-        bool? confirmResult = await DialogService.ShowMessageBoxAsync(title: "Confirm", markupMessage: message, yesText: "Yes", cancelText: "No");
-        if (confirmResult == true)
-            {
-            // appState.SetNoteReferenceId(note.ReferenceId);
-            note.NoteTags &= ~2;
-            bool result = await feService.Update_Note(note);
-            if (result)
-                {
-                // lstDueNotes = await feService.Read_DueNotes(user.UserId, user.UserTags);
-                StateHasChanged();
-                }
-            else
-                {
-                Snackbar.Add($"failed to clear Todo", Severity.Error, opt =>
-                {
-                    opt.VisibleStateDuration = 1500;
-                    opt.ShowTransitionDuration = 300;
-                    opt.HideTransitionDuration = 300;
-                });
-                }
-            }
-        }
-    public async Task BtnEditNoteInDialog (Note note)
-        {
-        appState.SetSelectedNoteId(note.NoteId);
-        // appState.SetNoteReferenceId(note.ReferenceId);
-        // appState.SetNoteReferenceName(note.ReferenceName);
-        // if (appState.UserRole == "teacher")
-        //     {
-        //     appState.SetNoteReferenceType(12);
-        //     }
-        // else if (appState.UserRole == "student")
-        //     {
-        //     appState.SetNoteReferenceType(2);
-        //     }
-        // else
-        //     {
-        //     appState.SetNoteReferenceType(0);
-        //     }
-
-        // appState.SetNoteDateTime(note.NoteDateTime.ToString("yyyy-MM-dd HH:mm"));
-        // appState.SetNoteDueDateTime(note.NoteDueDateTime?.ToString("yyyy-MM-dd HH:mm")); use ? becuse note.NoteDueDateTime is nullable
-        // appState.SetNoteText(note.NoteText);
-        // appState.SetNoteCreatorId(note.CreatorId);
-        // appState.SetNoteIsRtl(note.IsRtl);
-        // appState.SetNoteIsTodo(note.IsTodo);
-        // appState.SetCmd("UpdateNote");
-        // await BtnReadDueNotes();
-        StateHasChanged();
-        //After the Modal_CreateNote is closed, HandleModalClose will refresh the list
-        //to handel close event, I added in the Modal_CreateNote: [Parameter] public EventCallback OnClose
-        }
-    public async Task BtnShowNoteInDialog (Note note)
-        {
-        // appState.SetSelectedNoteId(note.NoteId);
-        // appState.SetNoteReferenceId(note.ReferenceId);
-        // appState.SetNoteReferenceType(note.ReferenceType);
-        // appState.SetNoteReferenceName(note.ReferenceName);
-        // appState.SetNoteDateTime(note.NoteDateTime.ToString("yyyy-MM-dd HH:mm"));
-        // appState.SetNoteDueDateTime(note.NoteDueDateTime?.ToString("yyyy-MM-dd HH:mm")); use ? becuse note.NoteDueDateTime is nullable
-        // appState.SetNoteText(note.NoteText);
-        // appState.SetNoteCreatorId(note.CreatorId);
-        // appState.SetNoteIsRtl(note.IsRtl);
-        // appState.SetNoteIsTodo(note.IsTodo);
-        // appState.SetCmd("ShowNoteInDialog");
-        StateHasChanged();
-        }
-    public async Task BtnDeleteNote (Note note)
-        {
-        var message = new MarkupString($"<hr><span style='color:indianred'>Delete</span> this note?<br><br><span style='font-weight:bold'>This note</span> will be <span style='color:indianred'>deleted</span>!<br><br><div style='text-align:center'><img src='/img/icoDelete1.png' width='70'/></div><br><hr>");
-        bool? confirmResult = await DialogService.ShowMessageBoxAsync(title: "Confirm", markupMessage: message, yesText: "Yes", cancelText: "No");
-        if (confirmResult == true)
-            {
-            // appState.SetNoteReferenceId(note.ReferenceId);
-            bool result = await feService.Delete_Note(note.NoteId);
-            if (result)
-                {
-                Snackbar.Add($"deleted", Severity.Warning);
-                user.UserId = Convert.ToInt32(appState.UserId);
-                // await BtnReadDueNotes();
-                StateHasChanged();
-                }
-            else
-                {
-                Snackbar.Add($"failed to delete note", Severity.Error, opt =>
-                {
-                    opt.VisibleStateDuration = 1500;
-                    opt.ShowTransitionDuration = 300;
-                    opt.HideTransitionDuration = 300;
-                });
-                }
-            }
-        }
-
     //methods
-    public void GotoLogin ()
-        {
-        Navman.NavigateTo("/Login");
-        }
     public void GotoPage (string _pageId)
         {
         string page = _pageId switch
@@ -511,30 +467,10 @@
                 };
         Navman.NavigateTo(page);
         }
-    public void GotoNotebooks ()
-        {
-        appState.SetReturnPage("/Switchboard");
-        Navman.NavigateTo("/E_NoteBooks");
-        }
     public void BtnGotoAdminPage ()
         {
         appState.SetReturnPage("/Switchboard");
         Navman.NavigateTo("/T_Admin");
-        }
-    public async Task BtnCreateNote ()
-        {
-        appState.SetNoteRefId(Convert.ToInt32(appState.UserId)); //for quickNote(t): NoteReferenceId = UserId
-        appState.SetNoteRefType(11);
-        appState.SetCmd("CreateNote");
-        StateHasChanged();
-        //After the Modal_CreateNote is closed, HandleModalClose will refresh the list
-        //to handel close event, I added in the Modal_CreateNote: [Parameter] public EventCallback OnClose
-        }
-    public void ReportUserNotes ()
-        {
-        user.UserId = Convert.ToInt32(appState.UserId);
-        appState.SetReturnPage("/Switchboard");
-        Navman.NavigateTo($"/T_ReportNotes/11/{user.UserId}");
         }
     private void BtnChangeUserPassword ()
         {
@@ -548,10 +484,20 @@
             Snackbar.Add("not available in silver / demo account", Severity.Info, opt => { opt.VisibleStateDuration = 1500; opt.ShowTransitionDuration = 300; opt.HideTransitionDuration = 300; });
             }
         }
+    public void GotoLogin ()
+        {
+        Navman.NavigateTo("/Login");
+        }
+    public void GotoNotebooks ()
+        {
+        appState.SetReturnPage("/Switchboard");
+        Navman.NavigateTo("/E_NoteBooks");
+        }
     private async Task HandleModalClose ()
         {
         StateHasChanged();
         }
+
     //temp codes to parse afgh and uzb text files (see temp btn at end of page html code)
     private void TempMethod_RemoveExtraLines ()
         {

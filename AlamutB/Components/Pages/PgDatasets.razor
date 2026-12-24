@@ -110,13 +110,11 @@ else
                             </div>
                         @* CMDs: Select All / Invert *@
                             <div class="d-flex gap-4 justify-content-left align-items-left" style="margin-top:5px;margin-bottom:15px;">
-                                <MudFabMenu StartIcon="@Icons.Material.Outlined.Menu" Size="Size.Medium" Color="Color.Primary" Variant="Variant.Text" Direction="Direction.Right" OpenOnMouseHover="false">
-                                <MudFabMenuItem StartIcon="@Icons.Material.Filled.List" Color="Color.Primary" OnClick="BtnShowAllDatasets" Title="list all datasets" />
-                                <MudFabMenuItem StartIcon="@Icons.Material.Filled.DoneAll" Color="Color.Primary" OnClick="BtnSelectAllDatasets" Title="Select all" />
-                                <MudFabMenuItem StartIcon="@Icons.Material.Filled.Rule" Color="Color.Primary" OnClick="BtnInvertDatasetSelection" Title="Invert selection" />
-                                <MudFabMenuItem StartIcon="@Icons.Material.Filled.DownloadForOffline" Color="Color.Warning" OnClick="@(() => BtnReportSelectedDatasetsAsPdf())" Title="report selected datasets" />
-                                <MudFabMenuItem StartIcon="@Icons.Material.Filled.Map" Color="Color.Dark" OnClick="() => BtnMapSelectedDatasets()" Title="map selected datasets" />
-                                </MudFabMenu>
+                            <MudIconButton Icon="@Icons.Material.Filled.FormatListBulleted" Color="Color.Primary" OnClick="BtnShowAllDatasets" Title="list all datasets" />
+                            <MudIconButton Icon="@Icons.Material.Filled.DoneAll" Color="Color.Primary" OnClick="BtnSelectAllDatasets" Title="Select all" />
+                            <MudIconButton Icon="@Icons.Material.Filled.Rule" Color="Color.Primary" OnClick="BtnInvertDatasetSelection" Title="Invert selection" />
+                            <MudIconButton Icon="@Icons.Material.Filled.DownloadForOffline" Color="Color.Warning" OnClick="@(() => BtnReportSelectedDatasetsAsPdf())" Title="report selected datasets" />
+                            <MudIconButton Icon="@Icons.Material.Filled.Map" Color="Color.Dark" OnClick="() => BtnMapSelectedDatasets()" Title="map selected datasets" />
                             </div>
                         @* DRAW MAP *@
                         @if ((_cmd == "showmap") && (species.SpeciesId == _speciesId))
@@ -294,14 +292,8 @@ else
         }
     <br />
         <div class="gap-4" style="display: flex;  justify-content: center; align-items: center;">
-        @* <MudIconButton OnClick="BtnBack"
-                       Icon="@Icons.Material.Filled.Menu"
-                       Color="Color.Primary"
-                       Size="Size.Large"
-                       Title="Switchboard" /> *@
-            <button class="btn btn-link pulse-hover" @onclick="ScrollToTop">
-            <img src="/img/icoGotoTop2.png" width="32" />
-            </button>
+        <MudIconButton Icon="@Icons.Material.Filled.ArrowCircleUp" Color="Color.Primary" OnClick="ScrollToTop" />
+        <MudIconButton Icon="@Icons.Material.Filled.ExitToApp" Color="Color.Dark" OnClick="BtnBack" />
         </div>
     }
 <br />

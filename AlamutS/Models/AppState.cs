@@ -46,8 +46,8 @@
         public void SetNoteRefName (string _NoteRefName) { NoteRefName = _NoteRefName; OnChange?.Invoke (); }
         public string? NoteDateTime { get; private set; }
         public void SetNoteDateTime (string _NoteDateTime) { NoteDateTime = _NoteDateTime; OnChange?.Invoke (); }
-        public string? NoteDateTimeDue { get; private set; }
-        public void SetNoteDateTimeDue (string _NoteDateTimeDue) { NoteDateTimeDue = _NoteDateTimeDue; OnChange?.Invoke (); }
+        public string? NoteDueDateTime { get; private set; }
+        public void SetNoteDueDateTime (string _NoteDueDateTime) { NoteDueDateTime = _NoteDueDateTime; OnChange?.Invoke (); }
         public string? NoteText { get; private set; }
         public void SetNoteText (string _NoteText) { NoteText = _NoteText; OnChange?.Invoke (); }
         public int? NoteUserId {get; private set;}

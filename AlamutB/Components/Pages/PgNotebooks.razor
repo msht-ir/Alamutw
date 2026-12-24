@@ -59,9 +59,7 @@ else
         </div>
         <div style="text-align:left; max-width:500px; margin: 0 auto;">
         <hr />
-            <button class="btn btn-link pulse-hover" @onclick="CreateStickyNote">
-            <img src="/img/icoNoteStickyAdd.png" width="28" title="add new quick-note" />
-            </button>
+        <MudIconButton Icon="@Icons.Material.Filled.AddBox" Color="Color.Primary" OnClick="CreateStickyNote" />
         </div>
         <EditForm Model="lstNotebooks">
         @* SEARCH BOX *@
@@ -333,7 +331,7 @@ else
                                                                                                 @if (notex.IsTodo)
                                                                                                     {
                                                                                                     <img class="pulse-hover" src="/img/icoClockRed.png" width="20" style="margin-right:7px" />
-                                                                                                    @PersianDate(notex.NoteDateTimeDue)
+                                                                                                    @PersianDate(notex.NoteDueDateTime)
                                                                                                     }
                                                                                                 else
                                                                                                     {
@@ -467,16 +465,17 @@ else
                     {
                     <div style="max-width:500px; margin: 0 auto;">
                     <br />
-                    <MudIconButton Icon="@Icons.Material.Filled.Book"
-                                   Color="Color.Primary"
-                                   Size="Size.Large"
-                                   OnClick="@(() => BtnAddNewNotebook())"
-                                   Title="add new notebook" />
-                    <MudIconButton Icon="@Icons.Material.Filled.ExitToApp"
+                        <MudIconButton Icon="@Icons.Material.Filled.ArrowCircleUp"
                                    Color="Color.Dark"
-                                   Size="Size.Large"
+                                   Size="Size.Medium"
                                    OnClick="@(() => ScrollToTop())"
                                    Title="back" />
+                    <MudIconButton Icon="@Icons.Material.Filled.Book"
+                                   Color="Color.Primary"
+                                   Size="Size.Medium"
+                                   OnClick="@(() => BtnAddNewNotebook())"
+                                   Title="add new notebook" />
+                        <MudIconButton Icon="@Icons.Material.Filled.ExitToApp" Color="Color.Dark" OnClick="BtnBack" />
                     </div>
                 }
                 <hr style="color:red" />
@@ -566,7 +565,6 @@ else
             _accountType = " demo account";
             }
         }
-
     protected override async Task OnAfterRenderAsync (bool firstRender)
         {
         if (shouldFocusNewNotebook)
@@ -575,17 +573,14 @@ else
             await refNewNotebook.FocusAsync();
             }
         }
-
     private void TriggerRender ()
         {
         InvokeAsync(StateHasChanged);
         }
-
     public void Dispose ()
         {
         appState.OnChange -= TriggerRender;
         }
-
     //NOTEBOOK
     public void BtnAddNewNotebook ()
         {
@@ -600,7 +595,6 @@ else
             shouldFocusNewNotebook = false;
             }
         }
-
     public async Task BtnSaveNewNotebook ()
         {
         //notebook.NotebookName is bind
@@ -623,7 +617,6 @@ else
             StateHasChanged();
             }
         }
-
     public async Task BtnEditNotebook (int NotebookId)
         {
         appState.SetCmd("cmdEditNotebook");
@@ -632,7 +625,6 @@ else
         await Task.Delay(1);
         await refNotebookName.FocusAsync();
         }
-
     public async Task BtnUpdateNotebook (Notebook notebook)
         {
         //NotebookName is bind
@@ -654,7 +646,6 @@ else
             StateHasChanged();
             }
         }
-
     private async Task BtnDeleteNotebook (int NotebookId)
         {
         var message = new MarkupString($"<hr><span style='color:indianred'>CAUTION!!!<br><br>Delete</span> notebook <span style='color:royalblue'>{notebook.NotebookName}</span> ?<br><br><span style='font-weight:bold'>All</span> sections and notes in this notebook<br><br>will be <span style='color:indianred'>deleted</span>!<br><br><div style='text-align:center'><img src='/img/icoDelete1.png' width='70'/></div><br><hr>");
@@ -687,7 +678,6 @@ else
                 }
             }
         }
-
     public void BtnUpdateSectionTagsInPlace (User stdnt, int flag, bool isChecked)
         {
         if (isChecked)
@@ -699,7 +689,6 @@ else
             stdnt.UserTags &= ~flag;
             }
         }
-
     public async Task BtnToggleShowNotebooksMode ()
         {
         lstSearchedtNotes.Clear();
@@ -726,13 +715,11 @@ else
         await GetListOfNotebooks(user.UserId, _ShowNotebooksMode);
         StateHasChanged();
         }
-
     public async Task GetListOfNotebooks (int userId, string mode)
         {
         lstNotebooks.Clear();
         lstNotebooks = await feService.Read_Notebooks(userId);
         }
-
     //SECTION
     public async Task BtnAddNewSection (int NotebookId)
         {
@@ -750,7 +737,6 @@ else
 
         StateHasChanged();
         }
-
     public async Task BtnSaveNewSection (int NotebookId)
         {
         Section section = new Section() { SectionName = txtNewSectionTitle, NotebookId = NotebookId };
@@ -779,7 +765,6 @@ else
             });
             }
         }
-
     public async Task BtnEditSection (int sectionId)
         {
         appState.SetCmd("cmdEditSection");
@@ -788,7 +773,6 @@ else
         await Task.Delay(1);
         await refSectionName.FocusAsync();
         }
-
     public async Task BtnUpdateSection (Section section)
         {
         appState.SetSectionId(section.NotebookId);
@@ -809,7 +793,6 @@ else
             StateHasChanged();
             }
         }
-
     private async Task BtnDeleteSection (Section section)
         {
         appState.SetNotebookId(section.NotebookId);
@@ -843,7 +826,6 @@ else
             });
             }
         }
-
     //replace section
     private void BtnReplaceSection (int sectionId)
         {
@@ -859,7 +841,6 @@ else
 
         StateHasChanged();
         }
-
     private async Task BtnSectionMoveToSelectedNotebook (int notebookId, Section section)
         {
         if (notebookId > 0)
@@ -885,7 +866,6 @@ else
             Snackbar.Add("select notebook", Severity.Info);
             }
         }
-
     //StickyNote
     public async Task CreateStickyNote ()
         {
@@ -897,7 +877,6 @@ else
         //After the Modal_CreateNote is closed, HandleModalClose will refresh the list
         //to handel close event, I added in the Modal_CreateNote: [Parameter] public EventCallback OnClose
         }
-
     //Notes
     public async Task BtnCreateNewSectionNote (Section section)
         {
@@ -907,7 +886,6 @@ else
         appState.SetCmd("cmdCreateNote");
         StateHasChanged();
         }
-
     public async Task BtnReadSectionNotes (Section section)
         {
         appState.SetNotebookId(section.NotebookId);
@@ -917,7 +895,6 @@ else
         lstSPNotes = await feService.Read_Notes(12, section.SectionId);
         StateHasChanged();
         }
-
     public async Task BtnReadNotesDue ()
         {
         user.UserTags = Convert.ToInt32(appState.UserTags);
@@ -929,12 +906,10 @@ else
 
         StateHasChanged();
         }
-
     public async Task BtnReadNotebookNotes (Notebook notebook)
         {
         //
         }
-
     public async Task BtnEditNoteInDialog (Note note)
         {
         appState.SetSelectedNoteId(note.NoteId);
@@ -943,7 +918,7 @@ else
         appState.SetNoteRefId(note.RefId);
         appState.SetNoteRefName(note.RefName);
         appState.SetNoteDateTime(note.NoteDateTime.ToString("yyyy-MM-dd HH:mm"));
-        appState.SetNoteDateTimeDue(note.NoteDateTimeDue?.ToString("yyyy-MM-dd HH:mm")); //use ? becuse note.NoteDateTimeDue is nullable
+        appState.SetNoteDueDateTime(note.NoteDueDateTime?.ToString("yyyy-MM-dd HH:mm")); //use ? becuse note.NoteDueDateTime is nullable
         appState.SetNoteText(note.NoteText);
         appState.SetNoteTags(note.NoteTags);
         appState.SetCmd("cmdUpdateNote");
@@ -951,7 +926,6 @@ else
         //After the Modal_CreateNote is closed, HandleModalClose will refresh the list
         //To handel close event, I added in the Modal_CreateNote: [Parameter] public EventCallback OnClose
         }
-
     public async Task BtnShowNoteInDialog (Note note)
         {
         appState.SetSelectedNoteId(note.NoteId);
@@ -960,27 +934,24 @@ else
         appState.SetNoteRefId(note.RefId);
         appState.SetNoteRefName(note.RefName);
         appState.SetNoteDateTime(note.NoteDateTime.ToString("yyyy-MM-dd HH:mm"));
-        appState.SetNoteDateTimeDue(note.NoteDateTimeDue?.ToString("yyyy-MM-dd HH:mm")); //use ? becuse note.NoteDateTimeDue is nullable
+        appState.SetNoteDueDateTime(note.NoteDueDateTime?.ToString("yyyy-MM-dd HH:mm")); //use ? becuse note.NoteDueDateTime is nullable
         appState.SetNoteText(note.NoteText);
         appState.SetNoteTags(note.NoteTags);
         appState.SetCmd("cmdShowNoteInDialog");
         StateHasChanged();
         }
-
     public async Task BtnReadNotesBySearch ()
         {
         user.UserId = Convert.ToInt32(appState.UserId);
         lstSearchedtNotes = await feService.Read_NotesBySearchKey(strSearchKey, user.UserId, 2);
         StateHasChanged();
         }
-
     public async Task BtnCancelSearch ()
         {
         strSearchKey = "";
         lstSearchedtNotes.Clear();
         StateHasChanged();
         }
-
     public async Task BtnCopyToStickyNotes (Note note, Section section)
         {
         var message = new MarkupString($"<hr><span style='color:DarkGreen'>COPY</span> this note to Quick-Notes?<br><br><div style='text-align:center'><img src='/img/icoNoteStickyCopyTo.png' width='70'/></div><br><hr>");
@@ -994,7 +965,7 @@ else
                 RefId = Convert.ToInt32(appState.UserId),
                 RefType = 13,
                 NoteDateTime = DateTime.Now, // note.NoteDateTime,
-                NoteDateTimeDue = note.NoteDateTimeDue, // note.NoteDateTime,
+                NoteDueDateTime = note.NoteDueDateTime, // note.NoteDateTime,
                 NoteText = $"[COPY from NoteBook Section '{section.SectionName}'] \n" + note.NoteText,
                 NoteTags = note.NoteTags,
                 UserId = Convert.ToInt32(appState.UserId)
@@ -1017,7 +988,6 @@ else
                 }
             }
         }
-
     public async Task BtnRemoveDueNoteTag (Note note)
         {
         var message = new MarkupString($"<hr><span style='color:indianred'>Remove</span> reminder of this note?<br><br><span style='font-weight:bold'>Notice:<br> This note</span> will not be <span style='color:indianred'> reminded</span>!<br><br><div style='text-align:center'><img src='/img/icoOff.png' width='50'/></div><br><hr>");
@@ -1043,7 +1013,6 @@ else
                 }
             }
         }
-
     public async Task BtnDeleteNote (Note note)
         {
         var message = new MarkupString($"<hr><span style='color:indianred'>Delete</span> this note?<br><br><span style='font-weight:bold'>This note</span> will be <span style='color:indianred'>deleted</span>!<br><br><div style='text-align:center'><img src='/img/icoDelete1.png' width='70'/></div><br><hr>");
@@ -1072,7 +1041,6 @@ else
                 }
             }
         }
-
     public async Task BtnDeleteNotes (int SectionId)
         {
         //delete all sections of a Notebook
@@ -1101,7 +1069,6 @@ else
                 }
             }
         }
-
     //replace note
     private async Task OnNotebookChanged (int newValue)
         {
@@ -1111,14 +1078,12 @@ else
         await FilterSections(NotebookId);
         StateHasChanged();
         }
-
     private async Task OnSectionChanged (int newValue)
         {
         SectionId = newValue;
         //appState.SetSectionId(SectionId);
         //StateHasChanged();
         }
-
     private async Task FilterSections (int NotebookId)
         {
         lstSections.Clear();
@@ -1131,7 +1096,6 @@ else
                 }
             }
         }
-
     private void BtnReplaceNote (int noteId)
         {
         if (Convert.ToInt32(appState.NoteId) == noteId)
@@ -1146,7 +1110,6 @@ else
 
         StateHasChanged();
         }
-
     private async Task BtnMoveToSelectedSection (int SectionId, int noteid)
         {
         if (SectionId > 0)
@@ -1186,7 +1149,6 @@ else
             });
             }
         }
-
     //handle Keys
     private async Task HandleKey_Searchbox (KeyboardEventArgs e)
         {
@@ -1203,7 +1165,6 @@ else
             await refSearchNote.FocusAsync();
             }
         }
-
     //convert date
     public string PersianDate (DateTimeOffset? dt)
         {
@@ -1216,13 +1177,11 @@ else
             return dt?.ToString("yyyy-MM-dd HH:mm");
             }
         }
-
     //back
     private async Task ScrollToTop ()
         {
         await JS.InvokeVoidAsync("scrollToTop");
         }
-
     public void BtnGotoStickyNotes ()
         {
         //if: UserRole is teacher
@@ -1230,7 +1189,6 @@ else
         user.UserId = Convert.ToInt32(appState.UserId);
         Navman.NavigateTo($"/PgStickyNotes");
         }
-
     private async Task HandleModalClose ()
         {
         int userId = Convert.ToInt32(appState.UserId);
@@ -1250,16 +1208,13 @@ else
 
         StateHasChanged();
         }
-
     public void BtnCancel ()
         {
         appState.SetCmd("");
         _cmd = "";
         }
-
     public void BtnBack ()
         {
         Navman.NavigateTo("/Switchboard");
         }
-
     }
