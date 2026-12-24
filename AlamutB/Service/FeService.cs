@@ -2,7 +2,6 @@
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
-using System.ComponentModel;
 using System.Globalization;
 using IContainer = QuestPDF.Infrastructure.IContainer;
 namespace AlamutB.Service

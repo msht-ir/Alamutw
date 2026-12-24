@@ -1,17 +1,7 @@
 ﻿using AlamutS.Models;
 using ClosedXML.Excel;
-using DocumentFormat.OpenXml.Bibliography;
-using DocumentFormat.OpenXml.Drawing.Charts;
-using DocumentFormat.OpenXml.ExtendedProperties;
-using DocumentFormat.OpenXml.Office2016.Drawing.ChartDrawing;
-using DocumentFormat.OpenXml.Spreadsheet;
-using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.Data.SqlClient;
-using Microsoft.VisualBasic;
 using System.Data;
-using System.Drawing;
-using System.Text;
-using static MudBlazor.CategoryTypes;
 using DataTable = System.Data.DataTable;
 using Order = AlamutS.Models.Order;
 using Station = AlamutS.Models.Station;
